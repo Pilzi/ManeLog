@@ -4,8 +4,16 @@ import { Sidebar } from './components/sidebar/sidebar';
 import { Navbar } from './components/navbar/navbar';
 
 @NgModule({
-  declarations: [Sidebar, Navbar],
-  imports: [CommonModule],
-  exports: [Navbar],
+  declarations: [
+    Sidebar,
+    Navbar
+  ],
+  imports: [
+    CommonModule
+  ],
+  exports: [
+    Navbar,
+    Sidebar
+  ],
 })
 export class NavigationModule {}

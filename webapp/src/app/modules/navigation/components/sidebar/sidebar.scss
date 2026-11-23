@@ -1,0 +1,11 @@
+@use 'variables';
+@use 'colors';
+
+:host {
+  .sidebar-container {
+    position: fixed;
+    background-color: colors.$secondary-color;
+    height: 100%;
+    width: variables.$sidebar-width;
+  }
+}

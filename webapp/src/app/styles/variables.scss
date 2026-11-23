@@ -1,0 +1,4 @@
+@use 'helpers';
+
+$sidebar-width:  helpers.pxToRem(240);
+$navbar-height:  helpers.pxToRem(100);

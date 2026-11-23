@@ -1,0 +1,19 @@
+@use 'sass:math';
+
+$base-font-size: 16px !default;
+
+@function pxToRem($px, $base: $base-font-size) {
+  @if math.is-unitless($px) {
+    $px: $px * 1px;
+  }
+
+  @if math.is-unitless($base) {
+    $base: $base * 1px;
+  }
+
+  @if math.unit($px) != 'px' or math.unit($base) != 'px' {
+    @error 'pxToRem() expects pixel values (e.g., 16px or 16), got #{$px} and #{$base}.';
+  }
+
+  @return math.div($px, $base) * 1rem;
+}
