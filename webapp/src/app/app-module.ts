@@ -1,13 +1,24 @@
-import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { NgModule, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { BrowserModule } from '@angular/platform-browser';
+import { RouterModule, RouterOutlet } from '@angular/router';
+
 import { App } from './app';
 import { NavigationModule } from './modules/navigation/navigation-module';
-import { RouterOutlet } from '@angular/router';
-import { BrowserModule } from '@angular/platform-browser';
+import { DashboardModule } from './modules/dashboard/dashboard-module';
+import { routes } from './app.routes';
+import { SettingsModule } from './modules/settings/settings-module';
 
 @NgModule({
   declarations: [App],
-  imports: [BrowserModule, CommonModule, NavigationModule, RouterOutlet],
-  bootstrap: [App]
+  imports: [
+    BrowserModule,
+    NavigationModule,
+    DashboardModule,
+    SettingsModule,
+    RouterModule.forRoot(routes),
+    RouterOutlet,
+  ],
+  bootstrap: [App],
+  providers: [provideBrowserGlobalErrorListeners()],
 })
 export class AppModule {}

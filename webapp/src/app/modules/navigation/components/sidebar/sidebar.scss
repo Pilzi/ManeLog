@@ -16,6 +16,7 @@
 
       .sidebar-entry {
         width: 100%;
+        cursor: pointer;
 
         &:hover {
           background-color: colors.$sidebar-hover;
