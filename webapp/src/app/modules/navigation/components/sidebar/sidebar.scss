@@ -7,5 +7,25 @@
     background-color: colors.$manelog-sidebar-black;
     height: 100%;
     width: variables.$sidebar-width;
+
+    .sidebar-entry-wrapper {
+      color: colors.$white;
+      display: flex;
+      flex-direction: column;
+      gap: variables.$spacing-default;
+
+      .sidebar-entry {
+        width: 100%;
+
+        &:hover {
+          background-color: colors.$sidebar-hover;
+        }
+
+        .sidebar-entry-content {
+          text-align: center;
+          color: colors.$manelog-orange;
+        }
+      }
+    }
   }
 }

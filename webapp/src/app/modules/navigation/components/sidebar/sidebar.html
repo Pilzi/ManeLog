@@ -1,1 +1,9 @@
-<div class="sidebar-container"></div>
+<div class="sidebar-container">
+  <div class="sidebar-entry-wrapper">
+    @for (sidebarItem of STATIC_SIDEBAR_ITEMS; track $index) {
+      <div class="sidebar-entry">
+        <p class="sidebar-entry-content">{{ sidebarItem.name }}</p>
+      </div>
+    }
+  </div>
+</div>

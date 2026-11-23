@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { STATIC_SIDEBAR_ITEMS } from '../../constants/sidebar.constants';
 
 @Component({
   selector: 'app-sidebar',
@@ -6,4 +7,6 @@ import { Component } from '@angular/core';
   templateUrl: './sidebar.html',
   standalone: false,
 })
-export class Sidebar {}
+export class Sidebar {
+  protected readonly STATIC_SIDEBAR_ITEMS = STATIC_SIDEBAR_ITEMS;
+}
