@@ -15,9 +15,13 @@
       gap: variables.$spacing-default;
 
       .sidebar-entry {
-        width: 100%;
+        display: flex;
+        align-items: center;
         cursor: pointer;
         text-decoration: none;
+        max-width: variables.$sidebar-width;
+        padding-left: variables.$spacing-large;
+        gap: variables.$spacing-extra-medium;
 
         &:hover {
           background-color: colors.$sidebar-hover;

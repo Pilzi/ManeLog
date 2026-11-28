@@ -1,7 +1,8 @@
 import { SidebarItem } from '../dtos/sidebar-item.dto';
 import { CommonRouteParamKeyEnum } from '../../../enums/common-route-param-key.enum';
+import { MaterialsIcon } from '../../manelog-common/enums/materials.icon';
 
 export const STATIC_SIDEBAR_ITEMS: SidebarItem[] = [
-  { displayName: 'Dashboard', url: `${CommonRouteParamKeyEnum.DASHBOARD}` },
-  { displayName: 'Settings', url: `${CommonRouteParamKeyEnum.SETTINGS}` },
+  { displayName: 'Dashboard', url: `${CommonRouteParamKeyEnum.DASHBOARD}`, icon: MaterialsIcon.DASHBOARD },
+  { displayName: 'Settings', url: `${CommonRouteParamKeyEnum.SETTINGS}`, icon: MaterialsIcon.SETTINGS },
 ];

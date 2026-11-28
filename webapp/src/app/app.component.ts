@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import 'material-symbols';
 
 @Component({
   selector: 'app-root',

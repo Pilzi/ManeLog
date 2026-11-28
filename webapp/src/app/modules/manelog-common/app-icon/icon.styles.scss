@@ -1,0 +1,9 @@
+@use 'colors';
+
+:host {
+  display: block;
+
+  .icon {
+    color: colors.$gray;
+  }
+}
