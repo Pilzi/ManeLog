@@ -1,9 +1,9 @@
 <div class="sidebar-container">
   <div class="sidebar-entry-wrapper">
     @for (sidebarItem of STATIC_SIDEBAR_ITEMS; track $index) {
-      <div class="sidebar-entry">
-        <p class="sidebar-entry-content">{{ sidebarItem.name }}</p>
-      </div>
+      <a class="sidebar-entry" [routerLink]="sidebarItem.url">
+        <p class="sidebar-entry-content">{{ sidebarItem.displayName }}</p>
+      </a>
     }
   </div>
 </div>

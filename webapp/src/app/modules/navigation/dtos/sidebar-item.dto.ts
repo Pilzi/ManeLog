@@ -1,3 +1,4 @@
 export interface SidebarItem {
-  name: string;
+  displayName: string;
+  url: string;
 }

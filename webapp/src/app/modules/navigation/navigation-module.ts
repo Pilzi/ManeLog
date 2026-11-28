@@ -2,6 +2,8 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Sidebar } from './components/sidebar/sidebar.component';
 import { Navbar } from './components/navbar/navbar.component';
+import { RouterLink } from '@angular/router';
+
 
 @NgModule({
   declarations: [
@@ -9,7 +11,8 @@ import { Navbar } from './components/navbar/navbar.component';
     Navbar
   ],
   imports: [
-    CommonModule
+    CommonModule,
+    RouterLink
   ],
   exports: [
     Navbar,
