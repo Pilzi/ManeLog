@@ -2,7 +2,7 @@ package com.lytanic.security.helper;
 
 import com.lytanic.database.bean.ManeLogUserBean;
 import com.lytanic.database.enums.ManeLogRole;
-import com.lytanic.database.repository.ManelogUserRepository;
+import com.lytanic.database.repository.ManeLogUserRepository;
 import com.lytanic.database.util.ManeLogUserUtil;
 import jakarta.annotation.Nonnull;
 import jakarta.transaction.Transactional;
@@ -20,9 +20,9 @@ import java.util.Locale;
 @Service
 public class CustomUserDetailsService implements UserDetailsService {
     @Nonnull
-    private final ManelogUserRepository userRepository;
+    private final ManeLogUserRepository userRepository;
 
-    public CustomUserDetailsService(@Nonnull ManelogUserRepository manelogUserRepository) {
+    public CustomUserDetailsService(@Nonnull ManeLogUserRepository manelogUserRepository) {
         this.userRepository = manelogUserRepository;
     }
 

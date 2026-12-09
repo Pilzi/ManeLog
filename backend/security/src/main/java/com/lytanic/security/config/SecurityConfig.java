@@ -3,10 +3,10 @@ package com.lytanic.security.config;
 import com.lytanic.security.helper.CustomUserDetailsService;
 import jakarta.annotation.Nonnull;
 import jakarta.servlet.DispatcherType;
+import org.jspecify.annotations.NullMarked;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -26,40 +26,20 @@ import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.security.web.authentication.password.HaveIBeenPwnedRestApiPasswordChecker;
 
+@NullMarked
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
-    @Nonnull
     private final JwtAuthFilter authFilter;
-
-    @Nonnull
     private final CustomUserDetailsService customUserDetailsService;
 
     public SecurityConfig(
-            @Nonnull JwtAuthFilter authFilter,
-            @Nonnull CustomUserDetailsService customUserDetailsService) {
+            JwtAuthFilter authFilter,
+            CustomUserDetailsService customUserDetailsService) {
         this.authFilter = authFilter;
         this.customUserDetailsService = customUserDetailsService;
     }
 
-    @Order(1)
-    @Bean
-    public SecurityFilterChain challengeTokenChainFor2fa(HttpSecurity http) throws Exception {
-        http
-                .securityMatcher("/auth/2fa/challenge/**")
-                .csrf(AbstractHttpConfigurer::disable)
-                .cors(Customizer.withDefaults())
-                .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/auth/2fa/challenge/**").authenticated()
-                )
-                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                .exceptionHandling(handling -> handling.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
-                .authenticationManager(authenticationProvider());
-
-        return http.build();
-    }
-
-    @Order(2)
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http.csrf(AbstractHttpConfigurer::disable)
@@ -102,7 +82,7 @@ public class SecurityConfig {
     }
 
     @Bean
-    public FilterRegistrationBean<JwtAuthFilter> authFilterRegistration(@Nonnull JwtAuthFilter filter) {
+    public FilterRegistrationBean<JwtAuthFilter> authFilterRegistration(JwtAuthFilter filter) {
         FilterRegistrationBean<JwtAuthFilter> registration = new FilterRegistrationBean<>(filter);
         registration.setEnabled(false);
         return registration;

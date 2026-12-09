@@ -1,4 +1,4 @@
-package com.lytanic.service.services;
+package com.lytanic.service.service;
 
 import io.jsonwebtoken.Claims;
 import jakarta.annotation.Nonnull;

@@ -1,10 +1,10 @@
 package com.lytanic.security.config;
 
 import com.lytanic.database.bean.ManeLogUserBean;
-import com.lytanic.database.domain.ManelogUserEntity;
+import com.lytanic.database.domain.ManeLogUserEntity;
 import com.lytanic.database.util.ManeLogUserUtil;
-import com.lytanic.database.worker.ManelogUserWorker;
-import com.lytanic.service.services.JwtService;
+import com.lytanic.database.worker.ManeLogUserWorker;
+import com.lytanic.service.service.JwtService;
 import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.JwtException;
 import jakarta.annotation.Nonnull;
@@ -27,7 +27,7 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
 
-import static com.lytanic.service.services.impl.JwtServiceImpl.FULL_API_ACCESS_AUDIENCE;
+import static com.lytanic.service.service.impl.JwtServiceImpl.FULL_API_ACCESS_AUDIENCE;
 
 @Component
 public class JwtAuthFilter extends OncePerRequestFilter {
@@ -36,11 +36,11 @@ public class JwtAuthFilter extends OncePerRequestFilter {
     private final JwtService jwtService;
 
     @Nonnull
-    private final ManelogUserWorker manelogUserWorker;
+    private final ManeLogUserWorker manelogUserWorker;
 
     @Autowired
     public JwtAuthFilter(@Nonnull JwtService jwtService,
-                         @Nonnull ManelogUserWorker manelogUserWorker) {
+                         @Nonnull ManeLogUserWorker manelogUserWorker) {
         this.jwtService = jwtService;
         this.manelogUserWorker = manelogUserWorker;
     }
@@ -78,7 +78,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
         }
 
         if (SecurityContextHolder.getContext().getAuthentication() == null) {
-            Optional<ManelogUserEntity> optionalUser = manelogUserWorker.find(userEmail);
+            Optional<ManeLogUserEntity> optionalUser = manelogUserWorker.find(userEmail);
 
             optionalUser.ifPresent(userEntity -> {
                 ManeLogUserBean userBean = ManeLogUserUtil.entityToBean(userEntity);
@@ -113,5 +113,4 @@ public class JwtAuthFilter extends OncePerRequestFilter {
 
         return null;
     }
-
 }

@@ -28,6 +28,7 @@
         <module>security</module>
         <module>database</module>
         <module>application</module>
+        <module>exception</module>
     </modules>
 
     <dependencies>

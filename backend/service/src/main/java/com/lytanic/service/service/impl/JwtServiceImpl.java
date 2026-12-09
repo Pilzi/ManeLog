@@ -1,6 +1,6 @@
-package com.lytanic.service.services.impl;
+package com.lytanic.service.service.impl;
 
-import com.lytanic.service.services.JwtService;
+import com.lytanic.service.service.JwtService;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtBuilder;
 import io.jsonwebtoken.JwtException;
