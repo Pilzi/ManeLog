@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Dashboard } from './components/dashboard/dashboard.component';
+import { Dashboard } from './components/dashboard/dashboard';
 
 @NgModule({
   declarations: [Dashboard],

@@ -3,8 +3,8 @@ import 'material-symbols';
 
 @Component({
   selector: 'app-root',
-  styleUrl: './app.styles.scss',
-  templateUrl: './app.template.html',
+  styleUrl: './app.scss',
+  templateUrl: './app.html',
   standalone: false
 })
 export class App {

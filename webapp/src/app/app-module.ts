@@ -2,7 +2,7 @@ import { NgModule, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { RouterModule, RouterOutlet } from '@angular/router';
 
-import { App } from './app.component';
+import { App } from './app';
 import { NavigationModule } from './modules/navigation/navigation-module';
 import { DashboardModule } from './modules/dashboard/dashboard-module';
 import { routes } from './app.routes';

@@ -1,10 +1,10 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { IconComponent } from './app-icon/icon.component';
+import { Icon } from './app-icon/icon';
 
 @NgModule({
-  declarations: [IconComponent],
+  declarations: [Icon],
   imports: [CommonModule],
-  exports: [IconComponent],
+  exports: [Icon],
 })
 export class ManelogCommonModule {}

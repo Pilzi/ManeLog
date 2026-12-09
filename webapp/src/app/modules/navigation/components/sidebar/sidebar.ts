@@ -4,8 +4,8 @@ import { MaterialsIcon } from '../../../manelog-common/enums/materials.icon';
 
 @Component({
   selector: 'app-sidebar',
-  styleUrl: './sidebar.styles.scss',
-  templateUrl: './sidebar.template.html',
+  styleUrl: './sidebar.scss',
+  templateUrl: './sidebar.html',
   standalone: false,
 })
 export class Sidebar {
