@@ -1,3 +1,33 @@
+@use 'colors';
+@use 'variables';
+@use 'helpers';
+
 :host {
+  color: colors.$white;
   display: block;
+
+  .input-wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-width: 100dvw;
+    min-height: 100dvh;
+    gap: variables.$spacing-default;
+
+    .form-container {
+      width: helpers.pxToRem(300);
+      display: flex;
+      flex-direction: column;
+
+      label {
+        align-self: center;
+      }
+
+      input {
+        outline: none;
+      }
+
+    }
+  }
 }

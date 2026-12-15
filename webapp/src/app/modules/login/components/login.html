@@ -1,1 +1,18 @@
-<p>login works!</p>
+
+<div class="input-wrapper">
+  <div class="form-container">
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" autocomplete="email" [formControl]="email" required/>
+  </div>
+
+  <div class="form-container">
+    <label for="password">Password</label>
+    <input [formControl]="password"
+           type="password"
+           id="password"
+           name="password"
+           autocomplete="current-password" required/>
+  </div>
+
+  <button (click)="sendLogin()">Login</button>
+</div>

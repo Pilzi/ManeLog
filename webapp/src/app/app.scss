@@ -2,7 +2,6 @@
 @use 'colors';
 
 :host {
-
   .navigation-layout {
     display: grid;
     grid-template-columns: variables.$sidebar-width 1fr;
@@ -21,5 +20,9 @@
     .app-content {
       grid-area: main;
     }
+  }
+
+  .no-navigation-layout {
+    display: block;
   }
 }
