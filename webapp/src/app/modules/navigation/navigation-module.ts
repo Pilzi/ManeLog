@@ -4,7 +4,7 @@ import { Sidebar } from './components/sidebar/sidebar';
 import { Navbar } from './components/navbar/navbar';
 import { RouterLink } from '@angular/router';
 import { ManelogCommonModule } from '../manelog-common/manelog-common-module';
-
+import { NavigationService } from './services/navigation-service';
 
 @NgModule({
   declarations: [Sidebar, Navbar],

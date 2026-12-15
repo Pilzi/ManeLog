@@ -2,21 +2,24 @@
 @use 'colors';
 
 :host {
-  display: grid;
-  grid-template-columns: variables.$sidebar-width 1fr;
-  grid-template-areas:
+
+  .navigation-layout {
+    display: grid;
+    grid-template-columns: variables.$sidebar-width 1fr;
+    grid-template-areas:
   "sidebar navbar"
   "sidebar main";
 
-  .sidebar-container {
-    grid-area: sidebar;
-  }
+    .sidebar-container {
+      grid-area: sidebar;
+    }
 
-  .navbar-container {
-    grid-area: navbar;
-  }
+    .navbar-container {
+      grid-area: navbar;
+    }
 
-  .app-content {
-    grid-area: main;
+    .app-content {
+      grid-area: main;
+    }
   }
 }
