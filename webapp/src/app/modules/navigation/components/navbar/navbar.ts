@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { MaterialsIcon } from '../../../manelog-common/enums/materials.icon';
 
 @Component({
   selector: 'app-navbar',
@@ -6,4 +7,6 @@ import { Component } from '@angular/core';
   styleUrl: './navbar.scss',
   templateUrl: './navbar.html',
 })
-export class Navbar {}
+export class Navbar {
+  protected readonly MaterialsIcon = MaterialsIcon;
+}

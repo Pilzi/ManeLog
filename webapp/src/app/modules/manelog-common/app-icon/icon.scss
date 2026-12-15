@@ -1,9 +1,12 @@
 @use 'colors';
+@use 'variables';
 
 :host {
   display: block;
 
   .icon {
+    --icon-size: variables.$icon-size-default;
     color: colors.$gray;
+    font-size: var(--icon-size);
   }
 }

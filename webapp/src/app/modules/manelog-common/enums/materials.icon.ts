@@ -1,4 +1,5 @@
 export enum MaterialsIcon {
   DASHBOARD = 'dashboard',
-  SETTINGS = 'settings'
+  SETTINGS = 'settings',
+  PLAY_CIRCLE = 'play_circle',
 }

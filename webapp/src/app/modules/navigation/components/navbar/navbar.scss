@@ -9,5 +9,13 @@
     width: 100%;
     height: variables.$navbar-height;
     background-color: colors.$manelog-sidebar-black;
+    flex-direction: row-reverse;
+    align-items: center;
+
+    .time-track-button{
+      margin-right: variables.$spacing-extra-medium;
+      background-color: colors.$manelog-sidebar-black;
+      border:none;
+    }
   }
 }
