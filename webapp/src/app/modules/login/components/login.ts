@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { FormControl } from '@angular/forms';
+import { MaterialsIcon } from '../../manelog-common/enums/materials.icon';
 
 @Component({
   selector: 'app-login',
@@ -8,6 +9,8 @@ import { FormControl } from '@angular/forms';
   templateUrl: './login.html',
 })
 export class Login {
+  protected readonly MaterialsIcon = MaterialsIcon;
+
   public readonly password = new FormControl('');
   public readonly email = new FormControl('');
 

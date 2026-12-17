@@ -6,28 +6,43 @@
   color: colors.$white;
   display: block;
 
-  .input-wrapper {
+  .login-page {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    min-width: 100dvw;
     min-height: 100dvh;
     gap: variables.$spacing-default;
 
-    .form-container {
+    .form-header {
+      display: flex;
+      width: helpers.pxToRem(300);
+      align-items: center;
+      justify-content: center;
+      gap: variables.$spacing-default;
+    }
+
+    .input-field {
       width: helpers.pxToRem(300);
       display: flex;
       flex-direction: column;
+      gap: variables.$spacing-medium;
 
       label {
-        align-self: center;
+        gap: variables.$spacing-small;
       }
 
       input {
+        background-color: colors.$manelog-orange-light;
+        color: colors.$white;
+        font-family: Inter, serif;
+        border: 1px solid colors.$manelog-orange;
+        border-radius: 5px;
         outline: none;
-      }
 
+        height: variables.$size-input;
+        font-size: calc(#{variables.$size-input} - 0.6rem);
+      }
     }
   }
 }
