@@ -11,58 +11,68 @@ $form-width: helpers.pxToRem(300);
   display: block;
 
   .login-page {
-
     display: flex;
-    flex-direction: column;
     justify-content: center;
     align-items: center;
     min-height: 100dvh;
-    gap: variables.$spacing-default;
 
-    .form-header {
-      display: flex;
-      width: $form-width;
-      align-items: center;
-      justify-content: center;
-      gap: variables.$spacing-default;
-    }
-
-    .input-field {
-      width: $form-width;
+    .form {
       display: flex;
       flex-direction: column;
-      gap: variables.$spacing-medium;
+      gap: variables.$spacing-small;
 
-      label {
+
+      .form-header {
+        display: flex;
+        width: $form-width;
+        align-items: center;
+        justify-content: center;
+        gap: variables.$spacing-default;
+      }
+
+      .input-field {
+        width: $form-width;
+        display: flex;
+        flex-direction: column;
+        gap: variables.$spacing-medium;
+        margin-top: variables.$spacing-medium;
+
+        label {
+          gap: variables.$spacing-small;
+        }
+
+        input {
+          @include mixins.border;
+          @include typography.font;
+
+          background-color: colors.$manelog-orange-light;
+          border-radius: variables.$border-radius-default;
+          outline: none;
+          height: variables.$size-input;
+          font-size: calc(#{variables.$size-input} - 0.8rem);
+        }
+      }
+
+      .input-checkbox {
+        display: flex;
         gap: variables.$spacing-small;
+        margin: 0;
       }
 
-      input {
-        @include mixins.border;
+      .login-button {
         @include typography.font;
-
-        background-color: colors.$manelog-orange-light;
-        border-radius: variables.$border-radius-default;
-        outline: none;
+        background-color: colors.$deactivated-gray;
+        width: $form-width;
         height: variables.$size-input;
-        font-size: calc(#{variables.$size-input} - 0.8rem);
-      }
-    }
+        cursor: pointer;
 
-    .login-button {
-      margin-top: 2rem;
-      color: white;
-      background-color: colors.$deactivated-gray;
-      width: $form-width;
-      height: variables.$size-input;
-      cursor: pointer;
+        &.login-button-clickable {
+          @include mixins.border;
+          background-color: colors.$manelog-orange;
 
-      &.login-button-clickable {
-        @include mixins.border;
-        background-color: colors.$manelog-orange;
-
-        &:hover {
-          background-color: rgba(colors.$manelog-orange, 0.8);
+          &:hover {
+            background-color: rgba(colors.$manelog-orange, 0.8);
+          }
         }
       }
     }
