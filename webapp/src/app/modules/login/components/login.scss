@@ -30,26 +30,31 @@ $form-width: helpers.pxToRem(300);
         gap: variables.$spacing-default;
       }
 
-      .input-field {
-        width: $form-width;
+      .input-form-field-wrapper {
         display: flex;
         flex-direction: column;
-        gap: variables.$spacing-medium;
-        margin-top: variables.$spacing-medium;
+        gap: variables.$spacing-default;
 
-        label {
-          gap: variables.$spacing-small;
-        }
+        .input-field {
+          width: $form-width;
+          display: flex;
+          flex-direction: column;
+          gap: variables.$spacing-medium;
 
-        input {
-          @include mixins.border;
-          @include typography.font;
+          label {
+            margin-top: variables.$spacing-medium;
+          }
 
-          background-color: colors.$manelog-orange-light;
-          border-radius: variables.$border-radius-default;
-          outline: none;
-          height: variables.$size-input;
-          font-size: calc(#{variables.$size-input} - 0.8rem);
+          input {
+            @include mixins.border;
+            @include typography.font;
+
+            background-color: colors.$manelog-orange-light;
+            border-radius: variables.$border-radius-default;
+            outline: none;
+            height: variables.$size-input;
+            font-size: calc(#{variables.$size-input} - 0.8rem);
+          }
         }
       }
 
