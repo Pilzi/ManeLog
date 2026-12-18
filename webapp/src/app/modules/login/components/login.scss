@@ -1,14 +1,17 @@
 @use 'colors';
 @use 'variables';
 @use 'helpers';
+@use 'mixins';
+@use 'typography';
 
 $form-width: helpers.pxToRem(300);
 
 :host {
-  color: colors.$white;
+  @include typography.font;
   display: block;
 
   .login-page {
+
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -35,13 +38,12 @@ $form-width: helpers.pxToRem(300);
       }
 
       input {
+        @include mixins.border;
+        @include typography.font;
+
         background-color: colors.$manelog-orange-light;
-        color: colors.$white;
-        font-family: Roboto, serif;
-        border: variables.$default-border-size solid colors.$manelog-orange;
         border-radius: variables.$border-radius-default;
         outline: none;
-
         height: variables.$size-input;
         font-size: calc(#{variables.$size-input} - 0.8rem);
       }
@@ -50,14 +52,14 @@ $form-width: helpers.pxToRem(300);
     .login-button {
       margin-top: 2rem;
       color: white;
-      background-color: #464646;
+      background-color: colors.$deactivated-gray;
       width: $form-width;
       height: variables.$size-input;
       cursor: pointer;
 
       &.login-button-clickable {
+        @include mixins.border;
         background-color: colors.$manelog-orange;
-        border: variables.$default-border-size solid colors.$manelog-orange;
 
         &:hover {
           background-color: rgba(colors.$manelog-orange, 0.8);
