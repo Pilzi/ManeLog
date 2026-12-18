@@ -7,6 +7,9 @@ import { NavigationModule } from './modules/navigation/navigation-module';
 import { DashboardModule } from './modules/dashboard/dashboard-module';
 import { routes } from './app.routes';
 import { SettingsModule } from './modules/settings/settings-module';
+import { LoginModule } from './modules/login/login-module';
+import { AsyncPipe } from '@angular/common';
+
 
 @NgModule({
   declarations: [App],
@@ -17,6 +20,8 @@ import { SettingsModule } from './modules/settings/settings-module';
     SettingsModule,
     RouterModule.forRoot(routes),
     RouterOutlet,
+    LoginModule,
+    AsyncPipe,
   ],
   bootstrap: [App],
   providers: [provideBrowserGlobalErrorListeners()],

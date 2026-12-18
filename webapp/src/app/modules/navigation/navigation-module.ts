@@ -5,7 +5,6 @@ import { Navbar } from './components/navbar/navbar';
 import { RouterLink } from '@angular/router';
 import { ManelogCommonModule } from '../manelog-common/manelog-common-module';
 
-
 @NgModule({
   declarations: [Sidebar, Navbar],
   imports: [CommonModule, RouterLink, ManelogCommonModule],
