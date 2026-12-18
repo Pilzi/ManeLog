@@ -3,11 +3,15 @@
 $sidebar-width:  helpers.pxToRem(240);
 $navbar-height:  helpers.pxToRem(100);
 
+/* Spacing */
 $spacing-default: 1rem;
-
 $spacing-small: .1rem;
 $spacing-medium: .5rem;
 $spacing-extra-medium: 1.5rem;
 $spacing-large: 2rem;
+
+/* Border */
+$default-border-size: helpers.pxToRem(1px);
+$border-radius-default: helpers.pxToRem(5px);
 
 $size-input: 1.9rem;

@@ -2,6 +2,8 @@
 @use 'variables';
 @use 'helpers';
 
+$form-width: helpers.pxToRem(300);
+
 :host {
   color: colors.$white;
   display: block;
@@ -16,14 +18,14 @@
 
     .form-header {
       display: flex;
-      width: helpers.pxToRem(300);
+      width: $form-width;
       align-items: center;
       justify-content: center;
       gap: variables.$spacing-default;
     }
 
     .input-field {
-      width: helpers.pxToRem(300);
+      width: $form-width;
       display: flex;
       flex-direction: column;
       gap: variables.$spacing-medium;
@@ -35,13 +37,31 @@
       input {
         background-color: colors.$manelog-orange-light;
         color: colors.$white;
-        font-family: Inter, serif;
-        border: 1px solid colors.$manelog-orange;
-        border-radius: 5px;
+        font-family: Roboto, serif;
+        border: variables.$default-border-size solid colors.$manelog-orange;
+        border-radius: variables.$border-radius-default;
         outline: none;
 
         height: variables.$size-input;
-        font-size: calc(#{variables.$size-input} - 0.6rem);
+        font-size: calc(#{variables.$size-input} - 0.8rem);
+      }
+    }
+
+    .login-button {
+      margin-top: 2rem;
+      color: white;
+      background-color: #464646;
+      width: $form-width;
+      height: variables.$size-input;
+      cursor: pointer;
+
+      &.login-button-clickable {
+        background-color: colors.$manelog-orange;
+        border: variables.$default-border-size solid colors.$manelog-orange;
+
+        &:hover {
+          background-color: rgba(colors.$manelog-orange, 0.8);
+        }
       }
     }
   }

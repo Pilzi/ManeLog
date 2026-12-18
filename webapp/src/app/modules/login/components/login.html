@@ -1,6 +1,6 @@
 <div class="login-page">
   <header class="form-header">
-    <h2>ManeLog</h2>
+    <h1>ManeLog</h1>
     <app-icon [icon]="MaterialsIcon.RAVEN"></app-icon>
   </header>
 
@@ -17,5 +17,8 @@
            name="password"
            autocomplete="current-password" required/>
   </div>
-  <button (click)="sendLogin()">Login</button>
+  <button class="login-button"
+          [class.login-button-clickable]="this.password.valid && this.email.valid"
+          (click)="sendLogin()">Login
+  </button>
 </div>
