@@ -1,6 +1,10 @@
 import { Component } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { MaterialsIcon } from '../../manelog-common/enums/materials.icon';
+import { firstValueFrom } from 'rxjs';
+import { AuthService } from '../../manelog-common/services/auth.service';
+import { Router } from '@angular/router';
+import { CommonRouteParamKeyEnum } from '../../../enums/common-route-param-key.enum';
 
 @Component({
   selector: 'app-login',
@@ -9,14 +13,25 @@ import { MaterialsIcon } from '../../manelog-common/enums/materials.icon';
   templateUrl: './login.html',
 })
 export class Login {
-  protected readonly MaterialsIcon = MaterialsIcon;
-
   public readonly password = new FormControl('');
   public readonly email = new FormControl('');
+  protected readonly MaterialsIcon = MaterialsIcon;
 
-  protected sendLogin() {
+  constructor(private readonly authService: AuthService,
+              private readonly route: Router) {}
+
+  protected async sendLogin() {
     if (this.password.valid && this.email.valid) {
-      // TODO send backend request
+      const loginResult = await firstValueFrom(
+        this.authService.login$({
+          password: this.password.getRawValue(),
+          email: this.email.getRawValue(),
+        }),
+      );
+
+      if (loginResult != null) {
+        await this.route.navigate(['/' + CommonRouteParamKeyEnum.DASHBOARD])
+      }
     }
   }
 }

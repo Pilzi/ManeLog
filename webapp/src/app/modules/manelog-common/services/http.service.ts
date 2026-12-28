@@ -9,6 +9,14 @@ export class HttpService {
   constructor(private readonly http: HttpClient) {}
 
   public get$(url: string): Observable<any> {
-    return this.http.get(this.BASE_URL + url);
+    return this.http.get(this.BASE_URL + url, {
+      withCredentials: true,
+    });
+  }
+
+  public post$(url: string, req: any): Observable<any> {
+    return this.http.post(this.BASE_URL + url, req, {
+      withCredentials: true,
+    });
   }
 }
