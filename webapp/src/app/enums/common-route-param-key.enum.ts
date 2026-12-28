@@ -1,4 +1,5 @@
 export enum CommonRouteParamKeyEnum {
   DASHBOARD = 'dashboard',
-  SETTINGS = 'settings'
+  SETTINGS = 'settings',
+  LOGIN = 'login',
 }

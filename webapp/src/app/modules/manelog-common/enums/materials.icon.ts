@@ -1,4 +1,5 @@
 export enum MaterialsIcon {
   DASHBOARD = 'dashboard',
-  SETTINGS = 'settings'
+  SETTINGS = 'settings',
+  RAVEN = 'raven',
 }

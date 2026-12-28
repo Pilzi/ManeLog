@@ -1,0 +1,8 @@
+@use 'variables';
+@use 'colors';
+
+@mixin font($color: colors.$white, $size: variables.$font-size-default) {
+  font-family: Roboto, serif;
+  font-size: $size;
+  color: $color;
+}

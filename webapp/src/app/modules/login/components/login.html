@@ -1,0 +1,34 @@
+<div class="login-page">
+  <div class="form">
+    <header class="form-header">
+      <h1>ManeLog</h1>
+      <app-icon [icon]="MaterialsIcon.RAVEN"></app-icon>
+    </header>
+
+    <div class="input-form-field-wrapper">
+      <div class="input-field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" autocomplete="email" [formControl]="email" required/>
+      </div>
+
+      <div class="input-field">
+        <label for="password">Password</label>
+        <input [formControl]="password"
+               type="password"
+               id="password"
+               name="password"
+               autocomplete="current-password" required/>
+      </div>
+    </div>
+
+    <div class="input-checkbox">
+      <input type="checkbox">
+      <p>Remember me</p>
+    </div>
+
+    <button class="login-button"
+            [class.login-button-clickable]="this.password.valid && this.email.valid"
+            (click)="sendLogin()">Login
+    </button>
+  </div>
+</div>

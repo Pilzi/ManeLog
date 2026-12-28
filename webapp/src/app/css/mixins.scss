@@ -1,0 +1,6 @@
+@use 'colors';
+@use 'variables';
+
+@mixin border($color: colors.$manelog-orange, $width: variables.$default-border-size) {
+  border: $width solid $color;
+}
