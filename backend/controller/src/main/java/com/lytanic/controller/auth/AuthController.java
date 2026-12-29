@@ -44,7 +44,7 @@ public class AuthController {
             String refreshToken = jwtService.generateRefreshToken(req.email());
 
             CookieUtil.addAccessCookie(res, accessToken);
-            CookieUtil.addRefreshCookie(res, accessToken);
+            CookieUtil.addRefreshCookie(res, refreshToken);
 
             return ResponseEntity.ok(
                     new AuthResponseBean(refreshToken,
