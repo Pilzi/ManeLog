@@ -58,4 +58,9 @@ public class AuthController {
     public ResponseEntity<Boolean> checkAuth() {
         return ResponseEntity.ok(true);
     }
+
+    @GetMapping("/show/default/login/credentials")
+    public ResponseEntity<Boolean> showDefaultLoginCredentials() {
+        return ResponseEntity.ok(authService.onlyAdminAccountExists());
+    }
 }

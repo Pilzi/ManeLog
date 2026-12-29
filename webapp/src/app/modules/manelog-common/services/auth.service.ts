@@ -9,6 +9,7 @@ export class AuthService {
   private readonly CHECK_PATH_VARIABLE = '/check';
   private readonly AUTH_CONTROLLER_URL = '/auth';
   private readonly LOGIN_PATH_VARIABLE = '/login';
+  private readonly SHOW_DEFAULT_LOGIN_CREDENTIALS_PATH_VARIABLE = '/show/default/login/credentials';
 
   constructor(private readonly httpService: HttpService) {}
 
@@ -18,5 +19,9 @@ export class AuthService {
 
   public login$(req: LoginRequestBean): Observable<AuthResponseBean> {
     return this.httpService.post$(this.AUTH_CONTROLLER_URL + this.LOGIN_PATH_VARIABLE, req);
+  }
+
+  public showDefaultLoginCredentials$(): Observable<boolean> {
+    return this.httpService.get$(this.AUTH_CONTROLLER_URL + this.SHOW_DEFAULT_LOGIN_CREDENTIALS_PATH_VARIABLE);
   }
 }

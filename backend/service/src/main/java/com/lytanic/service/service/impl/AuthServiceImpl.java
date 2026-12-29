@@ -17,6 +17,9 @@ import org.springframework.stereotype.Service;
 
 import java.util.Optional;
 
+import static com.lytanic.service.service.impl.ManeLogUserServiceImpl.DEFAULT_USER_NAME;
+import static com.lytanic.service.service.impl.ManeLogUserServiceImpl.DEFAULT_USER_PASSWORD;
+
 @NullMarked
 @Service
 public class AuthServiceImpl implements AuthService {
@@ -86,5 +89,24 @@ public class AuthServiceImpl implements AuthService {
     @Override
     public boolean passwordMatches(String plainPassword, String databasePassword) {
         return passwordEncoder.matches(plainPassword, databasePassword);
+    }
+
+    @Override
+    public Boolean onlyAdminAccountExists() {
+        Long userCount = manelogUserWorker.countAll();
+
+        if (userCount != 1) {
+            return false;
+        }
+
+        Optional<ManeLogUserEntity> maneLogUserEntityOptional = manelogUserWorker.find(DEFAULT_USER_NAME);
+
+        if (maneLogUserEntityOptional.isEmpty()) {
+            return false;
+        }
+
+        ManeLogUserEntity entity = maneLogUserEntityOptional.get();
+
+       return passwordEncoder.matches(DEFAULT_USER_PASSWORD, entity.getSecret());
     }
 }

@@ -1,3 +1,5 @@
+@let showDefaultLoginCredentials = showDefaultLoginCredentials$ | async;
+
 <div class="login-page">
   <div class="form">
     <header class="form-header">
@@ -30,5 +32,13 @@
             [class.login-button-clickable]="this.password.valid && this.email.valid"
             (click)="sendLogin()">Login
     </button>
+
+    @if (showDefaultLoginCredentials) {
+      <div class="login-credentials-default">
+        <h2>Default login credentials</h2>
+        <p><b>Email</b>: admin</p>
+        <p><b>Password</b>: admin</p>
+      </div>
+    }
   </div>
 </div>
