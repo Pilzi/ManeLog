@@ -4,6 +4,7 @@ import { MaterialsIcon } from '../../../manelog-common/enums/materials.icon';
 import { AuthService } from '../../../manelog-common/services/auth.service';
 import { CommonRouteParamKeyEnum } from '../../../../enums/common-route-param-key.enum';
 import { Router } from '@angular/router';
+import { firstValueFrom } from 'rxjs';
 
 @Component({
   selector: 'app-sidebar',
@@ -21,7 +22,7 @@ export class Sidebar {
   ) {}
 
   protected async logout(): Promise<void> {
-    void (await this.authService.logout$());
+    void await firstValueFrom(await this.authService.logout$());
     await this.router.navigate(['/' + CommonRouteParamKeyEnum.LOGIN]);
   }
 }
