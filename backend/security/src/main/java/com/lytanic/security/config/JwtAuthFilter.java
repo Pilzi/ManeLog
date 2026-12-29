@@ -5,14 +5,15 @@ import com.lytanic.database.domain.ManeLogUserEntity;
 import com.lytanic.database.util.ManeLogUserUtil;
 import com.lytanic.database.worker.ManeLogUserWorker;
 import com.lytanic.service.service.JwtService;
-import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.JwtException;
 import jakarta.annotation.Nonnull;
 import jakarta.annotation.Nullable;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
+import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -24,9 +25,11 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
+import static com.lytanic.security.utils.CookieUtil.MANELOG_ACCESS_COOKIE_NAME;
 import static com.lytanic.service.service.impl.JwtServiceImpl.FULL_API_ACCESS_AUDIENCE;
 
 @Component
@@ -54,7 +57,8 @@ public class JwtAuthFilter extends OncePerRequestFilter {
             return;
         }
 
-        String token = getTokenByHeader(request);
+        String tokenByHeader = getTokenByHeader(request);
+        String token = tokenByHeader == null ? getTokenByCookie(request) : tokenByHeader;
         String userEmail = null;
         boolean audience = false;
 
@@ -62,13 +66,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
             try {
                 userEmail = jwtService.extractEmail(token);
                 audience = jwtService.containAudience(token, FULL_API_ACCESS_AUDIENCE) && jwtService.isAccessToken(token);
-            } catch (ExpiredJwtException e) {
-                response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-                response.setContentType("application/json");
-                response.getWriter().write("{\"error\": \"Token expired\"}");
-                return;
-            } catch (JwtException | IllegalArgumentException e) {
-                audience = false;
+            } catch (JwtException | IllegalArgumentException _) {
             }
         }
 
@@ -101,6 +99,17 @@ public class JwtAuthFilter extends OncePerRequestFilter {
         }
 
         filterChain.doFilter(request, response);
+    }
+
+    @Nullable
+    private String getTokenByCookie(@NonNull HttpServletRequest request) {
+        if (request.getCookies() == null) {
+            return null;
+        }
+
+        Optional<Cookie> matchingCookie = Arrays.stream(request.getCookies()).filter(cookie -> cookie.getName().equals(MANELOG_ACCESS_COOKIE_NAME)).findFirst();
+
+        return matchingCookie.map(Cookie::getValue).orElse(null);
     }
 
     @Nullable
