@@ -6,5 +6,10 @@
         <p class="sidebar-entry-content">{{ sidebarItem.displayName }}</p>
       </a>
     }
+
+    <a class="sidebar-entry" (click)="logout()">
+      <app-icon [icon]="MaterialsIcon.LOGOUT"></app-icon>
+      <p class="sidebar-entry-content">logout</p>
+    </a>
   </div>
 </div>
