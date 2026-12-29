@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { MaterialsIcon } from '../../manelog-common/enums/materials.icon';
-import { firstValueFrom } from 'rxjs';
+import { firstValueFrom, Observable } from 'rxjs';
 import { AuthService } from '../../manelog-common/services/auth.service';
 import { Router } from '@angular/router';
 import { CommonRouteParamKeyEnum } from '../../../enums/common-route-param-key.enum';
@@ -17,8 +17,12 @@ export class Login {
   public readonly email = new FormControl('');
   protected readonly MaterialsIcon = MaterialsIcon;
 
+  public readonly showDefaultLoginCredentials$: Observable<boolean>;
+
   constructor(private readonly authService: AuthService,
-              private readonly route: Router) {}
+              private readonly route: Router) {
+    this.showDefaultLoginCredentials$ = authService.showDefaultLoginCredentials$();
+  }
 
   protected async sendLogin() {
     if (this.password.valid && this.email.valid) {

@@ -4,7 +4,7 @@
 @use 'mixins';
 @use 'typography';
 
-$form-width: helpers.pxToRem(300);
+$form-width: helpers.pxToRem(400);
 
 :host {
   @include typography.font;
@@ -79,6 +79,16 @@ $form-width: helpers.pxToRem(300);
             background-color: rgba(colors.$manelog-orange, 0.8);
           }
         }
+      }
+
+      .login-credentials-default {
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+        margin-top: variables.$spacing-large;
+        border: variables.$default-border-size solid colors.$manelog-orange;
+        border-radius: variables.$border-radius-default;
+        padding: variables.$spacing-small;
       }
     }
   }

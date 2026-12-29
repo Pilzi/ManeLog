@@ -12,6 +12,8 @@ import org.springframework.stereotype.Service;
 @NullMarked
 @Service
 public class ManeLogUserServiceImpl implements ManeLogUserService {
+    public static final String DEFAULT_USER_NAME = "admin";
+    public static final String DEFAULT_USER_PASSWORD = "admin";
     private final ManeLogUserWorker maneLogUserWorker;
 
     private final PasswordEncoder passwordEncoder;
@@ -26,9 +28,9 @@ public class ManeLogUserServiceImpl implements ManeLogUserService {
     @Transactional
     public void createAdminUserIfNotDbIsEmpty() {
         if (maneLogUserWorker.countAll() <= 0) {
-            String encodedPassword = passwordEncoder.encode("admin");
+            String encodedPassword = passwordEncoder.encode(DEFAULT_USER_PASSWORD);
 
-            maneLogUserWorker.save(new ManeLogUserEntity("admin", encodedPassword, ManeLogRole.OWNER, true));
+            maneLogUserWorker.save(new ManeLogUserEntity(DEFAULT_USER_NAME, encodedPassword, ManeLogRole.OWNER, true));
         }
     }
 }

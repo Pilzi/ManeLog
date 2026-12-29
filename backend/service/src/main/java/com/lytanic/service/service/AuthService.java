@@ -15,4 +15,6 @@ public interface AuthService {
 
     boolean passwordMatches(String plainPassword,
                             String databasePassword);
+
+    Boolean onlyAdminAccountExists();
 }
