@@ -54,6 +54,13 @@ public class AuthController {
         throw new RuntimeException("not implemented yet");
     }
 
+    @GetMapping("/logout")
+    public ResponseEntity<Boolean> logout(HttpServletResponse res) {
+        CookieUtil.removeAccessCookie(res);
+        CookieUtil.removeRefreshCookie(res);
+        return ResponseEntity.ok(true);
+    }
+
     @GetMapping("/check")
     public ResponseEntity<Boolean> checkAuth() {
         return ResponseEntity.ok(true);

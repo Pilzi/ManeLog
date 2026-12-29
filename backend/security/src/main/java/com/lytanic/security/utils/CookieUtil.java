@@ -34,6 +34,14 @@ public class CookieUtil {
         addCookie(res, MANELOG_ACCESS_COOKIE_NAME, token, Duration.ofMillis(THIRTY_MINUTES_IN_MS));
     }
 
+    public static void removeAccessCookie(HttpServletResponse res) {
+        addCookie(res, MANELOG_ACCESS_COOKIE_NAME, "", Duration.ofMillis(0));
+    }
+
+    public static void removeRefreshCookie(HttpServletResponse res) {
+        addCookie(res, MANELOG_REFRESH_COOKIE_NAME, "", Duration.ofMillis(0));
+    }
+
     public static void addRefreshCookie(HttpServletResponse res,
                                         String token) {
         addCookie(res, MANELOG_REFRESH_COOKIE_NAME, token, Duration.ofMillis(THIRTY_DAYS_MS));
