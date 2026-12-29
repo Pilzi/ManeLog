@@ -46,4 +46,9 @@ public class CookieUtil {
                                         String token) {
         addCookie(res, MANELOG_REFRESH_COOKIE_NAME, token, Duration.ofMillis(THIRTY_DAYS_MS));
     }
+
+    public static void removeAccessAndRefreshCookie(HttpServletResponse res) {
+        CookieUtil.removeAccessCookie(res);
+        CookieUtil.removeRefreshCookie(res);
+    }
 }

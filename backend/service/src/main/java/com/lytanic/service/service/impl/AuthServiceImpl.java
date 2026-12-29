@@ -4,9 +4,11 @@ import com.lytanic.database.domain.ManeLogUserEntity;
 import com.lytanic.database.enums.ManeLogRole;
 import com.lytanic.database.worker.ManeLogUserWorker;
 import com.lytanic.exception.EmailAlreadyRegisteredException;
+import com.lytanic.exception.InvalidPasswordException;
 import com.lytanic.exception.InvalidRegistrationException;
 import com.lytanic.exception.InvalidUserOrPasswordException;
 import com.lytanic.service.bean.LoginRequestBean;
+import com.lytanic.service.bean.ResetPasswordRequestBean;
 import com.lytanic.service.service.AuthService;
 import jakarta.transaction.Transactional;
 import org.apache.commons.validator.routines.EmailValidator;
@@ -91,6 +93,7 @@ public class AuthServiceImpl implements AuthService {
         return passwordEncoder.matches(plainPassword, databasePassword);
     }
 
+    @Transactional
     @Override
     public Boolean onlyAdminAccountExists() {
         Long userCount = manelogUserWorker.countAll();
@@ -108,5 +111,16 @@ public class AuthServiceImpl implements AuthService {
         ManeLogUserEntity entity = maneLogUserEntityOptional.get();
 
        return passwordEncoder.matches(DEFAULT_USER_PASSWORD, entity.getSecret());
+    }
+
+    @Transactional
+    @Override
+    public void resetPassword(String email, ResetPasswordRequestBean req) {
+        String encodedSecret = manelogUserWorker.findSecret(email);
+        if (!passwordEncoder.matches(req.secretBefore(), encodedSecret)) {
+            throw new InvalidPasswordException();
+        } else {
+            manelogUserWorker.setSecret(email, passwordEncoder.encode(req.secretAfter()));
+        }
     }
 }

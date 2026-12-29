@@ -1,19 +1,27 @@
 package com.lytanic.controller.auth;
 
+import com.lytanic.database.bean.ManeLogUserBean;
 import com.lytanic.security.utils.CookieUtil;
 import com.lytanic.service.bean.AuthResponseBean;
 import com.lytanic.service.bean.LoginRequestBean;
+import com.lytanic.service.bean.ResetPasswordRequestBean;
 import com.lytanic.service.bean.UserResponseBean;
 import com.lytanic.service.service.AuthService;
 import com.lytanic.service.service.JwtService;
 import jakarta.servlet.http.HttpServletResponse;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+
+import java.security.Principal;
+
+import static com.lytanic.security.config.JwtAuthFilter.RESET_PASSWORD_ENDPOINT;
 
 @NullMarked
 @Controller
@@ -47,23 +55,35 @@ public class AuthController {
             CookieUtil.addRefreshCookie(res, refreshToken);
 
             return ResponseEntity.ok(
-                    new AuthResponseBean(refreshToken,
-                            accessToken,
-                            new UserResponseBean(req.email())));
+                    new AuthResponseBean(refreshToken, accessToken));
         }
         throw new RuntimeException("not implemented yet");
     }
 
+    @PostMapping(RESET_PASSWORD_ENDPOINT)
+    public ResponseEntity<Boolean> resetPassword(HttpServletResponse res,
+                                                 ResetPasswordRequestBean req,
+                                                 Principal principal) {
+        ManeLogUserBean user = extractUser(principal);
+        authService.resetPassword(user.email(), req);
+        CookieUtil.removeAccessAndRefreshCookie(res);
+        return ResponseEntity.ok(true);
+    }
+
+    private static @Nullable ManeLogUserBean extractUser(Principal principal) {
+        return (ManeLogUserBean) ((UsernamePasswordAuthenticationToken) principal).getPrincipal();
+    }
+
     @GetMapping("/logout")
     public ResponseEntity<Boolean> logout(HttpServletResponse res) {
-        CookieUtil.removeAccessCookie(res);
-        CookieUtil.removeRefreshCookie(res);
+        CookieUtil.removeAccessAndRefreshCookie(res);
         return ResponseEntity.ok(true);
     }
 
     @GetMapping("/check")
-    public ResponseEntity<Boolean> checkAuth() {
-        return ResponseEntity.ok(true);
+    public ResponseEntity<UserResponseBean> checkAuth(Principal principal) {
+        ManeLogUserBean user = extractUser(principal);
+        return ResponseEntity.ok(new UserResponseBean(user.email(), user.forceSecretChange()));
     }
 
     @GetMapping("/show/default/login/credentials")

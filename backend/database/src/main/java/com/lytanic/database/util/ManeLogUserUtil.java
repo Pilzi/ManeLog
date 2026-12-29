@@ -9,7 +9,8 @@ public class ManeLogUserUtil {
     public static ManeLogUserBean entityToBean(@Nonnull ManeLogUserEntity entity) {
         return new ManeLogUserBean(
                 entity.getEmail(),
-                entity.getRole()
+                entity.getRole(),
+                entity.getForceSecretChange()
         );
     }
 }
