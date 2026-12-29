@@ -5,7 +5,6 @@ import com.lytanic.database.domain.ManeLogUserEntity;
 import com.lytanic.database.util.ManeLogUserUtil;
 import com.lytanic.database.worker.ManeLogUserWorker;
 import com.lytanic.service.service.JwtService;
-import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.JwtException;
 import jakarta.annotation.Nonnull;
 import jakarta.annotation.Nullable;
@@ -67,13 +66,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
             try {
                 userEmail = jwtService.extractEmail(token);
                 audience = jwtService.containAudience(token, FULL_API_ACCESS_AUDIENCE) && jwtService.isAccessToken(token);
-            } catch (ExpiredJwtException e) {
-                response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-                response.setContentType("application/json");
-                response.getWriter().write("{\"error\": \"Token expired\"}");
-                return;
-            } catch (JwtException | IllegalArgumentException e) {
-                audience = false;
+            } catch (JwtException | IllegalArgumentException _) {
             }
         }
 
