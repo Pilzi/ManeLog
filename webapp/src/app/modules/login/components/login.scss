@@ -87,6 +87,7 @@ $form-width: helpers.pxToRem(400);
         text-align: center;
         margin-top: variables.$spacing-large;
         border: variables.$default-border-size solid colors.$manelog-orange;
+        border-radius: variables.$border-radius-default;
         padding: variables.$spacing-small;
       }
     }
