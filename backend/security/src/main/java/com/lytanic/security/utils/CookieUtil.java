@@ -1,8 +1,14 @@
 package com.lytanic.security.utils;
 
-import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletResponse;
 import org.jspecify.annotations.NullMarked;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.ResponseCookie;
+
+import java.time.Duration;
+
+import static com.lytanic.service.service.impl.JwtServiceImpl.THIRTY_DAYS_MS;
+import static com.lytanic.service.service.impl.JwtServiceImpl.THIRTY_MINUTES_IN_MS;
 
 @NullMarked
 public class CookieUtil {
@@ -11,18 +17,25 @@ public class CookieUtil {
 
     private static void addCookie(HttpServletResponse res,
                                   String cookieName,
-                                  String token) {
-        Cookie newCookie = new Cookie(cookieName, token);
-        res.addCookie(newCookie);
+                                  String token,
+                                  Duration maxAge) {
+        ResponseCookie cookie = ResponseCookie.from(cookieName, token)
+                .httpOnly(true)
+                .secure(true)
+                .sameSite("Strict")
+                .path("/")
+                .maxAge(maxAge)
+                .build();
+        res.addHeader(HttpHeaders.SET_COOKIE, cookie.toString());
     }
 
     public static void addAccessCookie(HttpServletResponse res,
                                        String token) {
-        addCookie(res, MANELOG_ACCESS_COOKIE_NAME, token);
+        addCookie(res, MANELOG_ACCESS_COOKIE_NAME, token, Duration.ofMillis(THIRTY_MINUTES_IN_MS));
     }
 
     public static void addRefreshCookie(HttpServletResponse res,
                                         String token) {
-        addCookie(res, MANELOG_REFRESH_COOKIE_NAME, token);
+        addCookie(res, MANELOG_REFRESH_COOKIE_NAME, token, Duration.ofMillis(THIRTY_DAYS_MS));
     }
 }

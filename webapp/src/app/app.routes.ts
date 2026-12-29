@@ -9,6 +9,7 @@ import { loginGuard } from './guards/login.guard';
 export const routes: Routes = [
   {
     path: '',
+    runGuardsAndResolvers: "always",
     canActivate: [authGuard],
     children: [
       {
