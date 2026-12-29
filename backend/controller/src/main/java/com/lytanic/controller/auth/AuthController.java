@@ -21,11 +21,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 
 import java.security.Principal;
 
-import static com.lytanic.security.config.JwtAuthFilter.RESET_PASSWORD_ENDPOINT;
+import static com.lytanic.security.config.JwtAuthFilter.*;
 
 @NullMarked
 @Controller
-@RequestMapping(value = "/auth")
+@RequestMapping(value = AUTH_CONTROLLER_PATH)
 public class AuthController {
     private final AuthService authService;
 
@@ -80,7 +80,7 @@ public class AuthController {
         return ResponseEntity.ok(true);
     }
 
-    @GetMapping("/check")
+    @GetMapping(CHECK_ENDPOINT)
     public ResponseEntity<UserResponseBean> checkAuth(Principal principal) {
         ManeLogUserBean user = extractUser(principal);
         return ResponseEntity.ok(new UserResponseBean(user.email(), user.forceSecretChange()));

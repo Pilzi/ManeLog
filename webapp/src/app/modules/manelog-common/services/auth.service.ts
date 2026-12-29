@@ -3,6 +3,7 @@ import { Observable } from 'rxjs';
 import { HttpService } from './http.service';
 import { LoginRequestBean } from '../beans/login-request.bean';
 import { AuthResponseBean } from '../beans/auth-response.bean';
+import { UserInfoBean } from '../beans/user-info.bean';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
@@ -14,7 +15,7 @@ export class AuthService {
 
   constructor(private readonly httpService: HttpService) {}
 
-  public getAuth$(): Observable<boolean> {
+  public getAuth$(): Observable<UserInfoBean> {
     return this.httpService.get$(this.AUTH_CONTROLLER_URL + this.CHECK_PATH_VARIABLE);
   }
 
@@ -23,10 +24,12 @@ export class AuthService {
   }
 
   public showDefaultLoginCredentials$(): Observable<boolean> {
-    return this.httpService.get$(this.AUTH_CONTROLLER_URL + this.SHOW_DEFAULT_LOGIN_CREDENTIALS_PATH_VARIABLE);
+    return this.httpService.get$(
+      this.AUTH_CONTROLLER_URL + this.SHOW_DEFAULT_LOGIN_CREDENTIALS_PATH_VARIABLE,
+    );
   }
 
   async logout$() {
-    return this.httpService.get$(this.AUTH_CONTROLLER_URL + this.LOGOUT_PATH_VARIABLE)
+    return this.httpService.get$(this.AUTH_CONTROLLER_URL + this.LOGOUT_PATH_VARIABLE);
   }
 }

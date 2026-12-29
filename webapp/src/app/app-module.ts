@@ -9,10 +9,10 @@ import { routes } from './app.routes';
 import { SettingsModule } from './modules/settings/settings-module';
 import { LoginModule } from './modules/login/login-module';
 import { AsyncPipe } from '@angular/common';
-
+import { ResetPassword } from './modules/reset-password/reset-password';
 
 @NgModule({
-  declarations: [App],
+  declarations: [App, ResetPassword],
   imports: [
     BrowserModule,
     NavigationModule,

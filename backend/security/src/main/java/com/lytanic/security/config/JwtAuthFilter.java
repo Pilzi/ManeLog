@@ -35,6 +35,8 @@ import static com.lytanic.service.service.impl.JwtServiceImpl.FULL_API_ACCESS_AU
 @Component
 public class JwtAuthFilter extends OncePerRequestFilter {
     public static final String RESET_PASSWORD_ENDPOINT = "reset/password";
+    public static final String CHECK_ENDPOINT = "/check";
+    public static final String AUTH_CONTROLLER_PATH = "/auth";
 
     @Nonnull
     private final JwtService jwtService;
@@ -103,7 +105,9 @@ public class JwtAuthFilter extends OncePerRequestFilter {
     }
 
     private static boolean isNoPasswordChangeRequired(@NonNull HttpServletRequest request, ManeLogUserBean userBean) {
-        return !userBean.forceSecretChange() || request.getServletPath().equals(RESET_PASSWORD_ENDPOINT);
+        return !userBean.forceSecretChange()
+                || request.getServletPath().equals(AUTH_CONTROLLER_PATH + RESET_PASSWORD_ENDPOINT)
+                || request.getServletPath().equals(AUTH_CONTROLLER_PATH  + CHECK_ENDPOINT);
     }
 
     @Nullable

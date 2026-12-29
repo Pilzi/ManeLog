@@ -1,12 +1,17 @@
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { map, Observable } from 'rxjs';
 import { AuthService } from './auth.service';
+import { hasValue } from '../utils/helper.util';
+import { UserInfoBean } from '../beans/user-info.bean';
 
 @Injectable({ providedIn: 'root' })
 export class PermissionService {
   public readonly isLoggedIn$: Observable<boolean>;
+  public readonly userInfo$: Observable<UserInfoBean>;
 
   constructor(authService: AuthService) {
-    this.isLoggedIn$ = authService.getAuth$();
+    this.userInfo$ = authService.getAuth$();
+
+    this.isLoggedIn$ = this.userInfo$.pipe(map((res) => hasValue(res.email)));
   }
 }
