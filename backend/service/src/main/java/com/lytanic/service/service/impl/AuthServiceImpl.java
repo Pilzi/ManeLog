@@ -69,14 +69,7 @@ public class AuthServiceImpl implements AuthService {
             throw new InvalidRegistrationException("Please enter a valid e-mail address");
         }
 
-        if (secret.length() < MINIMAL_PASSWORD_LENGTH) {
-            throw new InvalidRegistrationException("The password must be at least " + MINIMAL_PASSWORD_LENGTH + " characters long");
-        }
-
-        if (passwordChecker.check(secret).isCompromised()) {
-            throw new InvalidRegistrationException("This password appeared in a data breach. Please choose another one");
-        }
-
+        checkSecretValidity(secret); // throws if invalid
 
         if (manelogUserWorker.isPresent(email)) {
             throw new EmailAlreadyRegisteredException();
@@ -85,6 +78,16 @@ public class AuthServiceImpl implements AuthService {
         String encodedPassword = passwordEncoder.encode(secret);
 
         manelogUserWorker.save(new ManeLogUserEntity(email, encodedPassword, role, forceSecretChange));
+    }
+
+    private void checkSecretValidity(String secret) {
+        if (secret.length() < MINIMAL_PASSWORD_LENGTH) {
+            throw new InvalidRegistrationException("The password must be at least " + MINIMAL_PASSWORD_LENGTH + " characters long");
+        }
+
+        if (passwordChecker.check(secret).isCompromised()) {
+            throw new InvalidRegistrationException("This password appeared in a data breach. Please choose another one");
+        }
     }
 
     @Override
@@ -115,6 +118,7 @@ public class AuthServiceImpl implements AuthService {
     @Transactional
     @Override
     public void resetPassword(String email, ResetPasswordRequestBean req) {
+        checkSecretValidity(req.password()); // Throws if invalid
         manelogUserWorker.setSecret(email, passwordEncoder.encode(req.password()));
     }
 }
