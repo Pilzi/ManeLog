@@ -34,7 +34,7 @@ import static com.lytanic.service.service.impl.JwtServiceImpl.FULL_API_ACCESS_AU
 
 @Component
 public class JwtAuthFilter extends OncePerRequestFilter {
-    public static final String RESET_PASSWORD_ENDPOINT = "reset/password";
+    public static final String RESET_PASSWORD_ENDPOINT = "/reset/password";
     public static final String CHECK_ENDPOINT = "/check";
     public static final String AUTH_CONTROLLER_PATH = "/auth";
 

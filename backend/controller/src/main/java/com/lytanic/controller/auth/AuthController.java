@@ -62,7 +62,7 @@ public class AuthController {
 
     @PostMapping(RESET_PASSWORD_ENDPOINT)
     public ResponseEntity<Boolean> resetPassword(HttpServletResponse res,
-                                                 ResetPasswordRequestBean req,
+                                                 @RequestBody ResetPasswordRequestBean req,
                                                  Principal principal) {
         ManeLogUserBean user = extractUser(principal);
         authService.resetPassword(user.email(), req);

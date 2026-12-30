@@ -4,7 +4,6 @@ import com.lytanic.database.domain.ManeLogUserEntity;
 import com.lytanic.database.enums.ManeLogRole;
 import com.lytanic.database.worker.ManeLogUserWorker;
 import com.lytanic.exception.EmailAlreadyRegisteredException;
-import com.lytanic.exception.InvalidPasswordException;
 import com.lytanic.exception.InvalidRegistrationException;
 import com.lytanic.exception.InvalidUserOrPasswordException;
 import com.lytanic.service.bean.LoginRequestBean;
@@ -44,14 +43,14 @@ public class AuthServiceImpl implements AuthService {
     @Override
     public boolean login(LoginRequestBean loginRequest) {
         Optional<ManeLogUserEntity> optionalUser = manelogUserWorker.find(loginRequest.email());
-         if (optionalUser.isEmpty()) {
-             throw new InvalidUserOrPasswordException();
-         }
+        if (optionalUser.isEmpty()) {
+            throw new InvalidUserOrPasswordException();
+        }
         ManeLogUserEntity databaseUser = optionalUser.orElseThrow();
 
         String databasePassword = databaseUser.getSecret();
 
-        if (!passwordMatches(loginRequest.password(), databasePassword)){
+        if (!passwordMatches(loginRequest.password(), databasePassword)) {
             throw new InvalidUserOrPasswordException();
         }
 
@@ -110,17 +109,12 @@ public class AuthServiceImpl implements AuthService {
 
         ManeLogUserEntity entity = maneLogUserEntityOptional.get();
 
-       return passwordEncoder.matches(DEFAULT_USER_PASSWORD, entity.getSecret());
+        return passwordEncoder.matches(DEFAULT_USER_PASSWORD, entity.getSecret());
     }
 
     @Transactional
     @Override
     public void resetPassword(String email, ResetPasswordRequestBean req) {
-        String encodedSecret = manelogUserWorker.findSecret(email);
-        if (!passwordEncoder.matches(req.secretBefore(), encodedSecret)) {
-            throw new InvalidPasswordException();
-        } else {
-            manelogUserWorker.setSecret(email, passwordEncoder.encode(req.secretAfter()));
-        }
+        manelogUserWorker.setSecret(email, passwordEncoder.encode(req.password()));
     }
 }

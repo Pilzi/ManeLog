@@ -5,8 +5,8 @@ import { CommonRouteParamKeyEnum } from './enums/common-route-param-key.enum';
 import { Login } from './modules/login/components/login';
 import { authGuard } from './guards/auth.guard';
 import { loginGuard } from './guards/login.guard';
-import { ResetPassword } from './modules/reset-password/reset-password';
 import { resetPasswordGuard } from './guards/reset-password.guard';
+import { ResetPassword } from './modules/reset-password/components/reset-password';
 
 export const routes: Routes = [
   {

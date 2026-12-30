@@ -4,6 +4,7 @@ import { HttpService } from './http.service';
 import { LoginRequestBean } from '../beans/login-request.bean';
 import { AuthResponseBean } from '../beans/auth-response.bean';
 import { UserInfoBean } from '../beans/user-info.bean';
+import { ResetPasswordRequestBean } from '../beans/reset-password-request.bean';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
@@ -12,6 +13,7 @@ export class AuthService {
   private readonly LOGIN_PATH_VARIABLE = '/login';
   private readonly LOGOUT_PATH_VARIABLE = '/logout';
   private readonly SHOW_DEFAULT_LOGIN_CREDENTIALS_PATH_VARIABLE = '/show/default/login/credentials';
+  private readonly RESET_PASSWORD_PATH_VARIABLE = '/reset/password';
 
   constructor(private readonly httpService: HttpService) {}
 
@@ -31,5 +33,9 @@ export class AuthService {
 
   async logout$() {
     return this.httpService.get$(this.AUTH_CONTROLLER_URL + this.LOGOUT_PATH_VARIABLE);
+  }
+
+  public resetPassword$(body: ResetPasswordRequestBean): Observable<boolean> {
+    return this.httpService.post$(this.AUTH_CONTROLLER_URL + this.RESET_PASSWORD_PATH_VARIABLE, body);
   }
 }
