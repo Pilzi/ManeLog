@@ -1,0 +1,9 @@
+<div class="input-field">
+  <label [for]="name">{{ $labelText() }}</label>
+  <input [formControl]="$formControl()"
+         [type]="$type()"
+         [name]="name"
+         [required]="$required()"
+         [autocomplete]="$autocomplete()"
+  />
+</div>

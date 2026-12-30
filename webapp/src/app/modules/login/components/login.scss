@@ -4,8 +4,6 @@
 @use 'mixins';
 @use 'typography';
 
-$form-width: helpers.pxToRem(400);
-
 :host {
   @include typography.font;
   display: block;
@@ -24,7 +22,7 @@ $form-width: helpers.pxToRem(400);
 
       .form-header {
         display: flex;
-        width: $form-width;
+        width: variables.$form-width-default;
         align-items: center;
         justify-content: center;
         gap: variables.$spacing-default;
@@ -34,28 +32,6 @@ $form-width: helpers.pxToRem(400);
         display: flex;
         flex-direction: column;
         gap: variables.$spacing-default;
-
-        .input-field {
-          width: $form-width;
-          display: flex;
-          flex-direction: column;
-          gap: variables.$spacing-medium;
-
-          label {
-            margin-top: variables.$spacing-medium;
-          }
-
-          input {
-            @include mixins.border;
-            @include typography.font;
-
-            background-color: colors.$manelog-orange-light;
-            border-radius: variables.$border-radius-default;
-            outline: none;
-            height: variables.$size-input;
-            font-size: calc(#{variables.$size-input} - 0.8rem);
-          }
-        }
       }
 
       .input-checkbox {
@@ -67,7 +43,7 @@ $form-width: helpers.pxToRem(400);
       .login-button {
         @include typography.font;
         background-color: colors.$deactivated-gray;
-        width: $form-width;
+        width: variables.$form-width-default;
         height: variables.$size-input;
         cursor: pointer;
 
