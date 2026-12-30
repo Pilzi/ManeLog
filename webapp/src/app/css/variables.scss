@@ -1,7 +1,7 @@
 @use 'helpers';
 
-$sidebar-width:  helpers.pxToRem(240);
-$navbar-height:  helpers.pxToRem(100);
+$sidebar-width: helpers.pxToRem(240);
+$navbar-height: helpers.pxToRem(100);
 
 /* Spacing */
 $spacing-default: 1rem;
@@ -18,3 +18,5 @@ $border-radius-default: helpers.pxToRem(5px);
 $font-size-default: 1rem;
 
 $size-input: 1.9rem;
+
+$form-width-default: helpers.pxToRem(400);

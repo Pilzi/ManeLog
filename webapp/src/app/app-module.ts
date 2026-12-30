@@ -9,7 +9,7 @@ import { routes } from './app.routes';
 import { SettingsModule } from './modules/settings/settings-module';
 import { LoginModule } from './modules/login/login-module';
 import { AsyncPipe } from '@angular/common';
-
+import { ResetPasswordModule } from './modules/reset-password/reset-password-module';
 
 @NgModule({
   declarations: [App],
@@ -22,6 +22,7 @@ import { AsyncPipe } from '@angular/common';
     RouterOutlet,
     LoginModule,
     AsyncPipe,
+    ResetPasswordModule,
   ],
   bootstrap: [App],
   providers: [provideBrowserGlobalErrorListeners()],

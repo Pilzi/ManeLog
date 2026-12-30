@@ -5,11 +5,13 @@ import { CommonRouteParamKeyEnum } from './enums/common-route-param-key.enum';
 import { Login } from './modules/login/components/login';
 import { authGuard } from './guards/auth.guard';
 import { loginGuard } from './guards/login.guard';
+import { resetPasswordGuard } from './guards/reset-password.guard';
+import { ResetPassword } from './modules/reset-password/components/reset-password';
 
 export const routes: Routes = [
   {
     path: '',
-    runGuardsAndResolvers: "always",
+    runGuardsAndResolvers: 'always',
     canActivate: [authGuard],
     children: [
       {
@@ -26,6 +28,11 @@ export const routes: Routes = [
     path: `${CommonRouteParamKeyEnum.LOGIN}`,
     component: Login,
     canActivate: [loginGuard],
+  },
+  {
+    path: `${CommonRouteParamKeyEnum.RESET_PASSWORD}`,
+    component: ResetPassword,
+    canActivate: [resetPasswordGuard],
   },
   { path: '**', redirectTo: `${CommonRouteParamKeyEnum.DASHBOARD}` },
 ];

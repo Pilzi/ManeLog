@@ -7,6 +7,7 @@ import com.lytanic.exception.EmailAlreadyRegisteredException;
 import com.lytanic.exception.InvalidRegistrationException;
 import com.lytanic.exception.InvalidUserOrPasswordException;
 import com.lytanic.service.bean.LoginRequestBean;
+import com.lytanic.service.bean.ResetPasswordRequestBean;
 import com.lytanic.service.service.AuthService;
 import jakarta.transaction.Transactional;
 import org.apache.commons.validator.routines.EmailValidator;
@@ -42,14 +43,14 @@ public class AuthServiceImpl implements AuthService {
     @Override
     public boolean login(LoginRequestBean loginRequest) {
         Optional<ManeLogUserEntity> optionalUser = manelogUserWorker.find(loginRequest.email());
-         if (optionalUser.isEmpty()) {
-             throw new InvalidUserOrPasswordException();
-         }
+        if (optionalUser.isEmpty()) {
+            throw new InvalidUserOrPasswordException();
+        }
         ManeLogUserEntity databaseUser = optionalUser.orElseThrow();
 
         String databasePassword = databaseUser.getSecret();
 
-        if (!passwordMatches(loginRequest.password(), databasePassword)){
+        if (!passwordMatches(loginRequest.password(), databasePassword)) {
             throw new InvalidUserOrPasswordException();
         }
 
@@ -68,14 +69,7 @@ public class AuthServiceImpl implements AuthService {
             throw new InvalidRegistrationException("Please enter a valid e-mail address");
         }
 
-        if (secret.length() < MINIMAL_PASSWORD_LENGTH) {
-            throw new InvalidRegistrationException("The password must be at least " + MINIMAL_PASSWORD_LENGTH + " characters long");
-        }
-
-        if (passwordChecker.check(secret).isCompromised()) {
-            throw new InvalidRegistrationException("This password appeared in a data breach. Please choose another one");
-        }
-
+        checkSecretValidity(secret); // throws if invalid
 
         if (manelogUserWorker.isPresent(email)) {
             throw new EmailAlreadyRegisteredException();
@@ -86,11 +80,22 @@ public class AuthServiceImpl implements AuthService {
         manelogUserWorker.save(new ManeLogUserEntity(email, encodedPassword, role, forceSecretChange));
     }
 
+    private void checkSecretValidity(String secret) {
+        if (secret.length() < MINIMAL_PASSWORD_LENGTH) {
+            throw new InvalidRegistrationException("The password must be at least " + MINIMAL_PASSWORD_LENGTH + " characters long");
+        }
+
+        if (passwordChecker.check(secret).isCompromised()) {
+            throw new InvalidRegistrationException("This password appeared in a data breach. Please choose another one");
+        }
+    }
+
     @Override
     public boolean passwordMatches(String plainPassword, String databasePassword) {
         return passwordEncoder.matches(plainPassword, databasePassword);
     }
 
+    @Transactional
     @Override
     public Boolean onlyAdminAccountExists() {
         Long userCount = manelogUserWorker.countAll();
@@ -107,6 +112,13 @@ public class AuthServiceImpl implements AuthService {
 
         ManeLogUserEntity entity = maneLogUserEntityOptional.get();
 
-       return passwordEncoder.matches(DEFAULT_USER_PASSWORD, entity.getSecret());
+        return passwordEncoder.matches(DEFAULT_USER_PASSWORD, entity.getSecret());
+    }
+
+    @Transactional
+    @Override
+    public void resetPassword(String email, ResetPasswordRequestBean req) {
+        checkSecretValidity(req.password()); // Throws if invalid
+        manelogUserWorker.setSecret(email, passwordEncoder.encode(req.password()));
     }
 }

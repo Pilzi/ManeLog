@@ -1,0 +1,30 @@
+@use 'variables';
+@use 'mixins';
+@use 'typography';
+@use 'colors';
+
+:host {
+  display: block;
+
+  .input-field {
+    width: variables.$form-width-default;
+    display: flex;
+    flex-direction: column;
+    gap: variables.$spacing-medium;
+
+    label {
+      margin-top: variables.$spacing-medium;
+    }
+
+    input {
+      @include mixins.border;
+      @include typography.font;
+
+      background-color: colors.$manelog-orange-light;
+      border-radius: variables.$border-radius-default;
+      outline: none;
+      height: variables.$size-input;
+      font-size: calc(#{variables.$size-input} - 0.8rem);
+    }
+  }
+}

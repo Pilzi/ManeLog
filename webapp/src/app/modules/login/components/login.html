@@ -7,21 +7,19 @@
       <app-icon [icon]="MaterialsIcon.RAVEN"></app-icon>
     </header>
 
-    <div class="input-form-field-wrapper">
-      <div class="input-field">
-        <label for="email">Email</label>
-        <input type="email" id="email" name="email" autocomplete="email" [formControl]="email" required/>
-      </div>
+      <app-input-field [type]="InputTypeEnum.EMAIL"
+                       [labelText]="'Email'"
+                       [required]="true"
+                       [control]="email"
+                       [autocomplete]="EMAIL_AUTOCOMPLETE_KEY"
+      ></app-input-field>
 
-      <div class="input-field">
-        <label for="password">Password</label>
-        <input [formControl]="password"
-               type="password"
-               id="password"
-               name="password"
-               autocomplete="current-password" required/>
-      </div>
-    </div>
+      <app-input-field [type]="InputTypeEnum.PASSWORD"
+                       [labelText]="'Password'"
+                       [required]="true"
+                       [control]="password"
+                       [autocomplete]="PASSWORD_AUTOCOMPLETE_KEY"
+      ></app-input-field>
 
     <div class="input-checkbox">
       <input type="checkbox">
