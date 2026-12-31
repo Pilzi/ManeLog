@@ -3,6 +3,19 @@ import { CommonRouteParamKeyEnum } from '../../../enums/common-route-param-key.e
 import { MaterialsIcon } from '../../manelog-common/enums/materials.icon';
 
 export const STATIC_SIDEBAR_ITEMS: SidebarItem[] = [
-  { displayName: 'Dashboard', url: `${CommonRouteParamKeyEnum.DASHBOARD}`, icon: MaterialsIcon.DASHBOARD },
-  { displayName: 'Settings', url: `${CommonRouteParamKeyEnum.SETTINGS}`, icon: MaterialsIcon.SETTINGS },
+  {
+    displayName: 'Dashboard',
+    url: `${CommonRouteParamKeyEnum.DASHBOARD}`,
+    icon: MaterialsIcon.DASHBOARD,
+  },
+  {
+    displayName: 'Settings',
+    url: `${CommonRouteParamKeyEnum.SETTINGS}`,
+    icon: MaterialsIcon.SETTINGS,
+  },
+  {
+    displayName: 'User management',
+    url: `${CommonRouteParamKeyEnum.USER_MANAGEMENT}`,
+    icon: MaterialsIcon.MANAGE_ACCOUNTS,
+  },
 ];
