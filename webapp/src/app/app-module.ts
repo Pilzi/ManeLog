@@ -10,6 +10,7 @@ import { SettingsModule } from './modules/settings/settings-module';
 import { LoginModule } from './modules/login/login-module';
 import { AsyncPipe } from '@angular/common';
 import { ResetPasswordModule } from './modules/reset-password/reset-password-module';
+import { UserManagementModule } from './modules/user-management/user-management-module';
 
 @NgModule({
   declarations: [App],
@@ -23,6 +24,7 @@ import { ResetPasswordModule } from './modules/reset-password/reset-password-mod
     LoginModule,
     AsyncPipe,
     ResetPasswordModule,
+    UserManagementModule,
   ],
   bootstrap: [App],
   providers: [provideBrowserGlobalErrorListeners()],

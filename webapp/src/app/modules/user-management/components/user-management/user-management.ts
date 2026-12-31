@@ -1,8 +1,7 @@
-import { Component, Signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { UserService } from '../../../manelog-common/services/user.service';
-import { AllUsersBean } from '../../../manelog-common/beans/all-users.bean';
 import { map, Observable } from 'rxjs';
-import { ManelogUserBean } from '../../../manelog-common/beans/manelog-user.bean';
+import { ManeLogUserBean } from '../../../manelog-common/beans/mane-log-user.bean';
 
 @Component({
   selector: 'app-user-management',
@@ -11,11 +10,9 @@ import { ManelogUserBean } from '../../../manelog-common/beans/manelog-user.bean
   templateUrl: './user-management.html',
 })
 export class UserManagement {
-  public readonly users$: Observable<ManelogUserBean[]>;
+  public readonly users$: Observable<ManeLogUserBean[]>;
 
   constructor(userService: UserService) {
-    this.users$ = userService.getUsers$().pipe(
-      map(allUsers => allUsers.users),
-    );
+    this.users$ = userService.getUsers$().pipe(map((allUsers) => allUsers.users ?? []));
   }
 }
