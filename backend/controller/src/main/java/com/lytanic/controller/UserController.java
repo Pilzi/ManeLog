@@ -8,8 +8,6 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
-import static com.lytanic.security.config.JwtAuthFilter.AUTH_CONTROLLER_PATH;
-
 @NullMarked
 @Controller
 @RequestMapping(value = "/user")
@@ -25,5 +23,4 @@ public class UserController {
     public ResponseEntity<UserListResponseBean> getAll() {
         return ResponseEntity.ok(new UserListResponseBean(userService.getAll()));
     }
-
 }
