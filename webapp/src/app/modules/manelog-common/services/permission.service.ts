@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { map, Observable, share, shareReplay } from 'rxjs';
+import { map, Observable, share } from 'rxjs';
 import { AuthService } from './auth.service';
 import { hasValue } from '../utils/helper.util';
 import { UserInfoBean } from '../beans/user-info.bean';
@@ -12,8 +12,6 @@ export class PermissionService {
   constructor(authService: AuthService) {
     this.userInfo$ = authService.getAuth$().pipe(share());
 
-    this.isLoggedIn$ = this.userInfo$.pipe(
-      map((res) => hasValue(res.email)),
-    );
+    this.isLoggedIn$ = this.userInfo$.pipe(map((res) => hasValue(res.email)));
   }
 }
