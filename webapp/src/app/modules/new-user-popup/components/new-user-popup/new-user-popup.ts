@@ -4,7 +4,7 @@ import { FormControl } from '@angular/forms';
 import { UserService } from '../../../manelog-common/services/user.service';
 import { firstValueFrom } from 'rxjs';
 import { ManeLogUserBean } from '../../../manelog-common/beans/mane-log-user.bean';
-import { ManelogUserRole } from '../../../manelog-common/enums/manelog-user-role.enum';
+import { ManelogRole } from '../../../manelog-common/enums/manelog-user-role.enum';
 
 @Component({
   selector: 'app-new-user-popup',
@@ -36,7 +36,7 @@ export class NewUserPopup {
 
       await firstValueFrom(this.userService.createUser$({email, password}));
       this.clickedOutside.emit();
-      this.addNewUser.emit({ email: email ?? '' , role: ManelogUserRole.MEMBER, forceSecretChange: true });
+      this.addNewUser.emit({ email: email ?? '' , role: ManelogRole.MEMBER, forceSecretChange: true });
     }
   }
 

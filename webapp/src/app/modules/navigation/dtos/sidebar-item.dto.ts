@@ -4,4 +4,5 @@ export interface SidebarItem {
   displayName: string;
   url: string;
   icon: MaterialsIcon;
+  isAdminRequired: boolean
 }

@@ -1,10 +1,15 @@
+@let isAdmin = isAdmin$ | async;
+
 <div class="sidebar-container">
   <div class="sidebar-entry-wrapper">
     @for (sidebarItem of STATIC_SIDEBAR_ITEMS; track $index) {
-      <a class="sidebar-entry" [routerLink]="sidebarItem.url">
-        <app-icon [icon]="sidebarItem.icon"></app-icon>
-        <p class="sidebar-entry-content">{{ sidebarItem.displayName }}</p>
-      </a>
+
+      @if (!sidebarItem.isAdminRequired || isAdmin) {
+        <a class="sidebar-entry" [routerLink]="sidebarItem.url">
+          <app-icon [icon]="sidebarItem.icon"></app-icon>
+          <p class="sidebar-entry-content">{{ sidebarItem.displayName }}</p>
+        </a>
+      }
     }
 
     <a class="sidebar-entry" (click)="logout()">

@@ -83,7 +83,7 @@ public class AuthController {
     @GetMapping(CHECK_ENDPOINT)
     public ResponseEntity<UserResponseBean> checkAuth(Principal principal) {
         ManeLogUserBean user = extractUser(principal);
-        return ResponseEntity.ok(new UserResponseBean(user.email(), user.forceSecretChange()));
+        return ResponseEntity.ok(new UserResponseBean(user.email(), user.forceSecretChange(), user.role()));
     }
 
     @GetMapping("/show/default/login/credentials")
