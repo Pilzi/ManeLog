@@ -9,6 +9,7 @@
     gap: variables.$spacing-default;
 
     .button-section {
+      margin-bottom: variables.$spacing-medium;
       display: flex;
       gap: variables.$spacing-default;
     }
