@@ -1,9 +1,3 @@
-<header class="header-section">
-  <button class="add-button"
-          (click)="setIsPopupOpen(true)">add new
-  </button>
-</header>
-
 <div class="user-list-table">
   <table class="user-table">
     <tr class="user-table-row table-header">
@@ -12,7 +6,7 @@
       <th>Role</th>
     </tr>
 
-    @for (user of $displayUsers(); track $index) {
+    @for (user of $users(); track $index) {
       <tr class="user-table-row user-row">
         <td>{{ user.email }}</td>
         <td> {{ user.forceSecretChange }}</td>
@@ -21,11 +15,4 @@
     }
   </table>
 </div>
-
-@if ($isPopupOpen()) {
-  <app-new-user-popup
-    (clickedOutside)="setIsPopupOpen(false)"
-    (addNewUser)="addNewUser($event)"
-  />
-}
 
