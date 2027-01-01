@@ -18,8 +18,8 @@ import org.springframework.stereotype.Service;
 
 import java.util.Optional;
 
-import static com.lytanic.service.service.impl.ManeLogUserServiceImpl.DEFAULT_USER_NAME;
-import static com.lytanic.service.service.impl.ManeLogUserServiceImpl.DEFAULT_USER_PASSWORD;
+import static com.lytanic.service.service.impl.UserServiceImpl.DEFAULT_USER_NAME;
+import static com.lytanic.service.service.impl.UserServiceImpl.DEFAULT_USER_PASSWORD;
 
 @NullMarked
 @Service

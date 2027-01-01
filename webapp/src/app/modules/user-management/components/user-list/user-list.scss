@@ -1,0 +1,40 @@
+@use 'colors';
+@use 'typography';
+@use 'variables';
+
+:host {
+  display: block;
+
+  margin-top: variables.$spacing-default;
+
+  .user-list-table {
+    @include typography.font();
+    color: colors.$white;
+    display: flex;
+    justify-content: center;
+
+    .user-table {
+      width: 90%;
+      border-collapse: collapse;
+
+      .table-header {
+        background-color: colors.$manelog-orange;
+        border-bottom: 1px solid colors.$manelog-orange;
+      }
+
+      .user-table-row {
+        th, td {
+          padding: variables.$spacing-medium;
+        }
+
+        th {
+          text-align: left;
+        }
+      }
+
+      .user-row {
+        background-color: colors.$manelog-orange-light;
+      }
+    }
+  }
+}

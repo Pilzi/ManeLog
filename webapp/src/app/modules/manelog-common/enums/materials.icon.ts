@@ -3,4 +3,5 @@ export enum MaterialsIcon {
   SETTINGS = 'settings',
   RAVEN = 'raven',
   LOGOUT = 'logout',
+  MANAGE_ACCOUNTS = 'manage_accounts',
 }

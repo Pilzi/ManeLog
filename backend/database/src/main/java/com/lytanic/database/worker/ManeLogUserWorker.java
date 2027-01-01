@@ -6,6 +6,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.NullMarked;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
 import java.util.Optional;
 
 @NullMarked
@@ -41,5 +42,9 @@ public class ManeLogUserWorker {
         ManeLogUserEntity entity = find(email).orElseThrow();
         entity.setSecret(encodedSecret);
         entity.setForceSecretChange(false);
+    }
+
+    public List<ManeLogUserEntity> getAll() {
+        return maneLogUserRepository.findAll();
     }
 }

@@ -1,4 +1,4 @@
-package com.lytanic.controller.auth;
+package com.lytanic.controller;
 
 import com.lytanic.database.bean.ManeLogUserBean;
 import com.lytanic.security.utils.CookieUtil;
