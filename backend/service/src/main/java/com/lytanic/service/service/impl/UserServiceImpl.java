@@ -8,6 +8,7 @@ import com.lytanic.database.worker.ManeLogUserWorker;
 import com.lytanic.service.service.UserService;
 import jakarta.transaction.Transactional;
 import org.jspecify.annotations.NullMarked;
+import org.springframework.security.authentication.password.CompromisedPasswordChecker;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
