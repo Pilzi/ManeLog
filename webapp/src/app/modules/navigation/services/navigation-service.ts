@@ -15,7 +15,6 @@ export class NavigationService {
     this.url$ = this.router.events.pipe(
       filter((e): e is NavigationEnd => e instanceof NavigationEnd),
       map((e) => e.urlAfterRedirects),
-      startWith(this.router.url),
     );
 
     this.isNavigationActive$ = this.url$.pipe(

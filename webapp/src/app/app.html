@@ -1,17 +1,11 @@
 @let isNavigationActive = navigationService.isNavigationActive$ | async;
 
-@if (isNavigationActive) {
-  <div class="navigation-layout">
+<div [class]="isNavigationActive ? 'navigation-layout' : 'no-navigation-layout'">
+  @if (isNavigationActive) {
     <app-sidebar class="sidebar-container"/>
     <app-navbar class="navbar-container"/>
-    <div class="app-content">
-      <router-outlet/>
-    </div>
-  </div>
-} @else {
-  <div class="no-navigation-layout">
+  }
+  <div [class.app-content]="isNavigationActive">
     <router-outlet/>
   </div>
-
-}
-
+</div>
