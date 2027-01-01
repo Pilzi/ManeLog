@@ -1,0 +1,16 @@
+@use 'variables';
+
+:host {
+  display: block;
+
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: variables.$spacing-default;
+
+    .button-section {
+      display: flex;
+      gap: variables.$spacing-default;
+    }
+  }
+}

@@ -1,0 +1,26 @@
+@use 'variables';
+@use 'typography';
+@use 'colors';
+@use 'mixins';
+
+
+:host {
+  display: block;
+
+  .app-button {
+    @include typography.font;
+    background-color: colors.$deactivated-gray;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+
+    &.login-button-clickable {
+      @include mixins.border;
+      background-color: colors.$manelog-orange;
+
+      &:hover {
+        background-color: rgba(colors.$manelog-orange, 0.8);
+      }
+    }
+  }
+}

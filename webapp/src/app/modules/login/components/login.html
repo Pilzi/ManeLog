@@ -7,29 +7,30 @@
       <app-icon [icon]="MaterialsIcon.RAVEN"></app-icon>
     </header>
 
-      <app-input-field [type]="InputTypeEnum.EMAIL"
-                       [labelText]="'Email'"
-                       [required]="true"
-                       [control]="email"
-                       [autocomplete]="EMAIL_AUTOCOMPLETE_KEY"
-      ></app-input-field>
+    <app-input-field [type]="InputTypeEnum.EMAIL"
+                     [labelText]="'Email'"
+                     [required]="true"
+                     [control]="email"
+                     [autocomplete]="EMAIL_AUTOCOMPLETE_KEY"
+    ></app-input-field>
 
-      <app-input-field [type]="InputTypeEnum.PASSWORD"
-                       [labelText]="'Password'"
-                       [required]="true"
-                       [control]="password"
-                       [autocomplete]="PASSWORD_AUTOCOMPLETE_KEY"
-      ></app-input-field>
+    <app-input-field [type]="InputTypeEnum.PASSWORD"
+                     [labelText]="'Password'"
+                     [required]="true"
+                     [control]="password"
+                     [autocomplete]="PASSWORD_AUTOCOMPLETE_KEY"
+    ></app-input-field>
 
     <div class="input-checkbox">
       <input type="checkbox">
       <p>Remember me</p>
     </div>
 
-    <button class="login-button"
-            [class.login-button-clickable]="this.password.valid && this.email.valid"
-            (click)="sendLogin()">Login
-    </button>
+    <app-button class="login-button"
+                [text]="'Login'"
+                [clickable]="this.password.valid && this.email.valid"
+                (click)="sendLogin()"
+    />
 
     @if (showDefaultLoginCredentials) {
       <div class="login-credentials-default">
