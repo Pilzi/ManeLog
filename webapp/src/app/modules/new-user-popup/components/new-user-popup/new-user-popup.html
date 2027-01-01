@@ -1,0 +1,35 @@
+<app-popup (clickedOutside)="hidePopup()">
+  <div class="form">
+    <h1>New User</h1>
+    <app-input-field [type]="InputTypeEnum.EMAIL"
+                     [labelText]="'Email'"
+                     [required]="true"
+                     [control]="email"
+    ></app-input-field>
+
+    <app-input-field [type]="InputTypeEnum.PASSWORD"
+                     [labelText]="'Password'"
+                     [required]="true"
+                     [control]="password"
+    ></app-input-field>
+
+    <app-input-field [type]="InputTypeEnum.PASSWORD"
+                     [labelText]="'Confirm password'"
+                     [required]="true"
+                     [control]="confirmPassword"
+    ></app-input-field>
+
+    <div class="button-section">
+      <app-button
+        (click)="createUser()"
+        [clickable]="isClickable()"
+        [text]="'create'">
+      </app-button>
+
+      <app-button
+        [text]="'cancel'"
+        (click)="hidePopup()"
+      />
+    </div>
+  </div>
+</app-popup>
