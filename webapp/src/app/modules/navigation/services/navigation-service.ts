@@ -1,6 +1,6 @@
 import { inject, Injectable, signal, WritableSignal } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
-import { filter, map, Observable, startWith } from 'rxjs';
+import { filter, map, Observable } from 'rxjs';
 import { CommonRouteParamKeyEnum } from '../../../enums/common-route-param-key.enum';
 
 @Injectable({ providedIn: 'root' })
@@ -15,7 +15,6 @@ export class NavigationService {
     this.url$ = this.router.events.pipe(
       filter((e): e is NavigationEnd => e instanceof NavigationEnd),
       map((e) => e.urlAfterRedirects),
-      startWith(this.router.url),
     );
 
     this.isNavigationActive$ = this.url$.pipe(
