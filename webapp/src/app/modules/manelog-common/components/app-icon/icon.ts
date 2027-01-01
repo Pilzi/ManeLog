@@ -1,5 +1,5 @@
 import { Component, input } from '@angular/core';
-import { MaterialsIcon } from '../enums/materials.icon';
+import { MaterialsIcon } from '../../enums/materials.icon';
 
 @Component({
   selector: 'app-icon',

@@ -1,11 +1,11 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Icon } from './app-icon/icon';
-import { InputField } from './input-field/input-field';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { Popup } from './popup/popup';
-import { Button } from './button/button';
 import { ClickedOutsideDirective } from './directives/clicked-outside.directive';
+import { Button } from './components/button/button';
+import { Popup } from './components/popup/popup';
+import { InputField } from './components/input-field/input-field';
+import { Icon } from './components/app-icon/icon';
 
 @NgModule({
   declarations: [Icon, InputField, Popup, Button],
