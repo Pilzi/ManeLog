@@ -1,0 +1,17 @@
+@use 'variables';
+@use 'colors';
+
+:host {
+  display: block;
+
+  .disclaimer-wrapper {
+    display: flex;
+    align-items: center;
+    gap: variables.$spacing-medium;
+
+    .disclaimer-icon {
+      height: variables.$icon-size-default;
+      color: colors.$blue-button !important;
+    }
+  }
+}

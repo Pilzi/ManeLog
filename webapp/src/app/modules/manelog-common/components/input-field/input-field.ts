@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
-import { InputTypeEnum } from '../enums/input-type.enum';
 import { FormControl } from '@angular/forms';
+import { InputTypeEnum } from '../../enums/input-type.enum';
 
 @Component({
   selector: 'app-input-field',

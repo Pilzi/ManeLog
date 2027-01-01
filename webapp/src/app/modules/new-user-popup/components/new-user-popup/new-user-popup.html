@@ -19,6 +19,8 @@
                      [control]="confirmPassword"
     ></app-input-field>
 
+    <app-disclaimer [text]="'Require password change on next login'"></app-disclaimer>
+
     <div class="button-section">
       <app-button
         (click)="createUser()"
