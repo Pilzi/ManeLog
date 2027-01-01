@@ -21,4 +21,10 @@ export const STATIC_SIDEBAR_ITEMS: SidebarItem[] = [
     icon: MaterialsIcon.MANAGE_ACCOUNTS,
     isAdminRequired: true,
   },
+  {
+    displayName: 'Project management',
+    url: `${CommonRouteParamKeyEnum.PROJECT_MANAGEMENT}`,
+    icon: MaterialsIcon.CARD_TRAVEL,
+    isAdminRequired: false,
+  },
 ];

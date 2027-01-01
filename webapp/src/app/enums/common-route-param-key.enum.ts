@@ -4,4 +4,5 @@ export enum CommonRouteParamKeyEnum {
   LOGIN = 'login',
   RESET_PASSWORD = 'reset/password',
   USER_MANAGEMENT = 'user-management',
+  PROJECT_MANAGEMENT = 'project-management',
 }

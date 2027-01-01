@@ -8,6 +8,7 @@ import { loginGuard } from './guards/login.guard';
 import { resetPasswordGuard } from './guards/reset-password.guard';
 import { ResetPassword } from './modules/reset-password/components/reset-password';
 import { UserManagement } from './modules/user-management/components/user-management/user-management';
+import { ProjectView } from './modules/project-management/components/project-view/project-view';
 
 export const routes: Routes = [
   {
@@ -26,6 +27,10 @@ export const routes: Routes = [
       {
         path: `${CommonRouteParamKeyEnum.USER_MANAGEMENT}`,
         component: UserManagement,
+      },
+      {
+        path: `${CommonRouteParamKeyEnum.PROJECT_MANAGEMENT}`,
+        component: ProjectView,
       },
     ],
   },
