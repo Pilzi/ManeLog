@@ -7,9 +7,28 @@
 
   margin-top: variables.$spacing-default;
 
+  .header-section {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: flex-end;
+    margin: variables.$spacing-large;
+
+    .add-button {
+      padding: variables.$spacing-medium;
+      @include typography.font();
+      background-color: colors.$blue-button;
+      cursor: pointer;
+
+      &:hover {
+        background-color: colors.$blue-button-hover;
+      }
+    }
+  }
+
+
+
   .user-list-table {
     @include typography.font();
-    color: colors.$white;
     display: flex;
     justify-content: center;
 
