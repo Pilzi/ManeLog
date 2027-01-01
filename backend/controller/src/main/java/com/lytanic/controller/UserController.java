@@ -30,8 +30,8 @@ public class UserController {
     }
 
     @ResponseStatus(HttpStatus.OK)
-    @PostMapping("/create/new")
-    public void createNewUser(@RequestBody CreateUserBean req) {
+    @PostMapping("/create")
+    public void createUser(@RequestBody CreateUserBean req) {
         authService.register(req.email(), req.password(), ManeLogRole.MEMBER, true);
     }
 }

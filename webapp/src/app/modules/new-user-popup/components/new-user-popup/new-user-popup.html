@@ -21,7 +21,8 @@
 
     <div class="button-section">
       <app-button
-        [clickable]="email.valid && password.valid && password.getRawValue() === confirmPassword.getRawValue()"
+        (click)="createUser()"
+        [clickable]="isClickable()"
         [text]="'create'">
       </app-button>
 
