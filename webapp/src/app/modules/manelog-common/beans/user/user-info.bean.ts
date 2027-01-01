@@ -1,4 +1,4 @@
-import { ManelogRole } from '../enums/manelog-user-role.enum';
+import { ManelogRole } from '../../enums/manelog-user-role.enum';
 
 export interface UserInfoBean {
   email: string,

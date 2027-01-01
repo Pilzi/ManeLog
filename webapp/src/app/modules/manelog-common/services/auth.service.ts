@@ -3,8 +3,8 @@ import { Observable } from 'rxjs';
 import { HttpService } from './http.service';
 import { EmailPasswordBean } from '../beans/email-password.bean';
 import { AuthResponseBean } from '../beans/auth-response.bean';
-import { UserInfoBean } from '../beans/user-info.bean';
 import { ResetPasswordRequestBean } from '../beans/reset-password-request.bean';
+import { UserInfoBean } from '../beans/user/user-info.bean';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {

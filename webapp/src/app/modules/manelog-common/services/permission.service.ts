@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { map, Observable, share } from 'rxjs';
 import { AuthService } from './auth.service';
 import { hasValue } from '../utils/helper.util';
-import { UserInfoBean } from '../beans/user-info.bean';
+import { UserInfoBean } from '../beans/user/user-info.bean';
 
 @Injectable({ providedIn: 'root' })
 export class PermissionService {

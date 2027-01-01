@@ -1,8 +1,8 @@
 import { HttpService } from './http.service';
 import { Injectable } from '@angular/core';
-import { AllUsersBean } from '../beans/all-users.bean';
 import { Observable } from 'rxjs';
 import { EmailPasswordBean } from '../beans/email-password.bean';
+import { AllUsersBean } from '../beans/user/all-users.bean';
 
 @Injectable({ providedIn: 'root' })
 export class UserService {
