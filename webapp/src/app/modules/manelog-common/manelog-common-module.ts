@@ -5,10 +5,11 @@ import { InputField } from './input-field/input-field';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Popup } from './popup/popup';
 import { Button } from './button/button';
+import { ClickedOutsideDirective } from './directives/clicked-outside.directive';
 
 @NgModule({
   declarations: [Icon, InputField, Popup, Button],
-  imports: [CommonModule, FormsModule, ReactiveFormsModule],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule, ClickedOutsideDirective],
   exports: [Icon, InputField, Popup, Button],
 })
 export class ManelogCommonModule {}

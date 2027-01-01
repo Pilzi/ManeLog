@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, signal, WritableSignal } from '@angular/core';
 import { ManeLogUserBean } from '../../../manelog-common/beans/mane-log-user.bean';
 
 @Component({
@@ -8,5 +8,10 @@ import { ManeLogUserBean } from '../../../manelog-common/beans/mane-log-user.bea
   templateUrl: './user-list.html',
 })
 export class UserList {
-  public readonly $users = input.required<ManeLogUserBean[]| null>({alias: 'users'})
+  public readonly $users = input.required<ManeLogUserBean[] | null>({ alias: 'users' });
+  public readonly $isPopupOpen: WritableSignal<boolean> = signal(false);
+
+  protected setIsPopupOpen(isPopupOpen: boolean): void {
+    this.$isPopupOpen.set(isPopupOpen);
+  }
 }

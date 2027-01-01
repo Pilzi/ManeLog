@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, output } from '@angular/core';
 import { InputTypeEnum } from '../../../manelog-common/enums/input-type.enum';
 import { FormControl } from '@angular/forms';
 
@@ -14,4 +14,10 @@ export class NewUserPopup {
   public readonly email = new FormControl('');
   public readonly password = new FormControl('');
   public readonly confirmPassword = new FormControl('');
+
+  public readonly clickedOutside = output<void>();
+
+  protected hidePopup() {
+    this.clickedOutside.emit();
+  }
 }

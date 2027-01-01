@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, output } from '@angular/core';
 
 @Component({
   selector: 'app-popup',
@@ -6,4 +6,10 @@ import { Component } from '@angular/core';
   styleUrl: './popup.scss',
   templateUrl: './popup.html',
 })
-export class Popup {}
+export class Popup {
+  public readonly clickedOutside = output<void>();
+
+  protected hidePopup() {
+    this.clickedOutside.emit();
+  }
+}

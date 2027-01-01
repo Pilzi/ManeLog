@@ -1,4 +1,4 @@
-<app-popup>
+<app-popup (clickedOutside)="hidePopup()">
   <div class="form">
     <h1>New User</h1>
     <app-input-field [type]="InputTypeEnum.EMAIL"
@@ -24,7 +24,11 @@
         [clickable]="email.valid && password.valid && password.getRawValue() === confirmPassword.getRawValue()"
         [text]="'create'">
       </app-button>
-      <app-button [text]="'cancel'"></app-button>
+
+      <app-button
+        [text]="'cancel'"
+        (click)="hidePopup()"
+      />
     </div>
   </div>
 </app-popup>
