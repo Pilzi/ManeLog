@@ -1,3 +1,14 @@
-@let allUser = users$ | async;
+@let users = displayUsers$ | async;
 
-<app-user-list [users]="allUser"></app-user-list>
+<header class="header-section">
+  <button class="add-button"
+          (click)="setIsPopupOpen(true)">add new
+  </button>
+</header>
+<app-user-list [users]="users"></app-user-list>
+@if ($isPopupOpen()) {
+  <app-new-user-popup
+    (clickedOutside)="setIsPopupOpen(false)"
+    (addNewUser)="addNewUser($event)"
+  />
+}
