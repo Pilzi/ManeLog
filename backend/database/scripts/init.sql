@@ -7,4 +7,14 @@ CREATE TABLE manelog_user
     secret              VARCHAR(255)        NOT NULL,
     manelog_role        MANELOG_ROLE        NOT NULL,
     force_secret_change BOOLEAN             NOT NULL
+);
+
+CREATE TABLE project
+(
+    id                 SERIAL PRIMARY KEY,
+    name               VARCHAR(100) NOT NULL,
+    color              VARCHAR(10)  NOT NULL,
+    archived           boolean      NOT NULL,
+    focus_duration_min BIGINT,
+    weekly_goal_min    BIGINT
 )
