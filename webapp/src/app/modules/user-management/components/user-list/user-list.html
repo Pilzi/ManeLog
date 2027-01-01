@@ -1,14 +1,14 @@
 <div class="user-list-table">
   <table class="user-table">
-    <tr class="user-table-row table-header">
+    <tr class="table-row table-header">
       <th>Email</th>
       <th>Force password change</th>
       <th>Role</th>
     </tr>
 
     @for (user of $users(); track $index) {
-      <tr class="user-table-row user-row">
-        <td>{{ user.email }}</td>
+      <tr class="table-row content-row">
+      <td>{{ user.email }}</td>
         <td> {{ user.forceSecretChange }}</td>
         <td> {{ user.role }}</td>
       </tr>

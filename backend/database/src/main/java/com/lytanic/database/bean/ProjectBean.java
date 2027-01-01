@@ -7,5 +7,5 @@ public record ProjectBean(String name,
                           String color,
                           Boolean archived,
                           Long focusDurationMin,
-                          Long WeeklyGoalMin) {
+                          Long weeklyGoalMin) {
 }

@@ -11,6 +11,7 @@ import { LoginModule } from './modules/login/login-module';
 import { AsyncPipe } from '@angular/common';
 import { ResetPasswordModule } from './modules/reset-password/reset-password-module';
 import { UserManagementModule } from './modules/user-management/user-management-module';
+import { ProjectManagementModule } from './modules/project-management/project-management-module';
 
 @NgModule({
   declarations: [App],
@@ -25,6 +26,7 @@ import { UserManagementModule } from './modules/user-management/user-management-
     AsyncPipe,
     ResetPasswordModule,
     UserManagementModule,
+    ProjectManagementModule
   ],
   bootstrap: [App],
   providers: [provideBrowserGlobalErrorListeners()],

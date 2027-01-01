@@ -1,1 +1,21 @@
-<p>project-list works!</p>
+<div class="user-list-table">
+  <table class="projects-table">
+    <tr class="table-row table-header">
+      <th>Name</th>
+      <th>Color</th>
+      <th>Archived</th>
+      <th>Focus duration</th>
+      <th>Weekly goal</th>
+    </tr>
+
+    @for (project of $projects(); track $index) {
+      <tr class="table-row content-row">
+        <td>{{ project.name }}</td>
+        <td>{{ project.color }}</td>
+        <td>{{ project.archived }}</td>
+        <td>{{ project.focusDurationMin }}</td>
+        <td>{{ project.weeklyGoalMin }}</td>
+      </tr>
+    }
+  </table>
+</div>

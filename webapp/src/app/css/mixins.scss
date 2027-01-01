@@ -4,3 +4,25 @@
 @mixin border($color: colors.$manelog-orange, $width: variables.$default-border-size) {
   border: $width solid $color;
 }
+
+
+@mixin table() {
+  .table-header {
+    background-color: colors.$manelog-orange;
+    border-bottom: 1px solid colors.$manelog-orange;
+  }
+
+  .table-row {
+    th, td {
+      padding: variables.$spacing-medium;
+    }
+
+    th {
+      text-align: left;
+    }
+  }
+
+  .content-row {
+    background-color: colors.$manelog-orange-light;
+  }
+}

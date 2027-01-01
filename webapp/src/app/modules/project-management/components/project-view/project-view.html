@@ -1,1 +1,5 @@
-<p>project-view works!</p>
+@let projects = projects$ | async;
+
+@if (projects) {
+  <app-project-list [projects]="projects"></app-project-list>
+}

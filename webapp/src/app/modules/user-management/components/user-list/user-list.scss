@@ -1,6 +1,7 @@
 @use 'colors';
 @use 'typography';
 @use 'variables';
+@use 'mixins';
 
 :host {
   display: block;
@@ -12,27 +13,9 @@
     justify-content: center;
 
     .user-table {
+      @include mixins.table();
       width: 90%;
       border-collapse: collapse;
-
-      .table-header {
-        background-color: colors.$manelog-orange;
-        border-bottom: 1px solid colors.$manelog-orange;
-      }
-
-      .user-table-row {
-        th, td {
-          padding: variables.$spacing-medium;
-        }
-
-        th {
-          text-align: left;
-        }
-      }
-
-      .user-row {
-        background-color: colors.$manelog-orange-light;
-      }
     }
   }
 }
