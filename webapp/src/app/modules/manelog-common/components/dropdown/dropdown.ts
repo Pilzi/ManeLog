@@ -1,4 +1,4 @@
-import { Component, effect, input, signal, WritableSignal } from '@angular/core';
+import { Component, computed, effect, input, Signal, signal, WritableSignal } from '@angular/core';
 import { MaterialsIcon } from '../../enums/materials.icon';
 
 @Component({
@@ -11,12 +11,15 @@ export class Dropdown {
   protected readonly MaterialsIcon = MaterialsIcon;
 
   public readonly $options = input.required<string[]>({ alias: 'options' });
+  public readonly $displayOptions: Signal<string[]>;
   public readonly $defaultValue = input.required<string>({ alias: 'defaultValue' });
   public readonly $selectedOption: WritableSignal<string> = signal('');
 
   public readonly $isDropdownOpen: WritableSignal<boolean> = signal(false);
 
   constructor() {
+    this.$displayOptions = computed(() => this.$options().filter(option => option !== this.$selectedOption()));
+
     effect(() => {
       this.$selectedOption.set(this.$defaultValue());
     });

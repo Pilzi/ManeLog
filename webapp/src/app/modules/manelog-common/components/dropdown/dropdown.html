@@ -8,7 +8,7 @@
     </button>
     <div class="dropdown-options">
       @if ($isDropdownOpen()) {
-        @for (option of $options(); track $index) {
+        @for (option of $displayOptions(); track $index) {
           <div class="dropdown-option" [style.--background-color]="option"
           (click)="selectOption(option); changeDropdownState(false)">
             {{ option }}

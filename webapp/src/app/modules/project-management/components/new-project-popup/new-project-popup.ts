@@ -23,4 +23,3 @@ export class NewProjectPopup {
     this.clickedOutside.emit();
   }
 }
-
