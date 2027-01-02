@@ -1,5 +1,7 @@
 <div class="input-field">
-  <label [for]="name">{{ $labelText() }}</label>
+  @if ($labelText() | hasValue) {
+    <label [for]="name">{{ $labelText() }}</label>
+  }
   <input [formControl]="$formControl()"
          [type]="$type()"
          [name]="name"

@@ -3,7 +3,7 @@
   <div class="dropdown-content"
        (clickOutside)="changeDropdownState(false)">
     <button class="dropdown-select"
-            (click)="changeDropdownState(!$isDropdownOpen())">{{ $selectedOption() }}
+            (click)="changeDropdownState(!$isDropdownOpen())">
       <app-icon [icon]="$isDropdownOpen() ? MaterialsIcon.ARROW_DROP_DOWN : MaterialsIcon.ARROW_DROP_UP"></app-icon>
     </button>
     <div class="dropdown-options">
