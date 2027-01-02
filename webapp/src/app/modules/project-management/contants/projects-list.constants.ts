@@ -37,3 +37,18 @@ export const PROJECT_FOCUS_TIME_OPTIONS = [
   '3:00',
   '4:00',
 ];
+
+export const WEEKLY_GOAL_PATTERN = /^[0-9]?[0-9]:[0-5][0-9]$/;
+
+export const PROJECT_WEEKLY_GOAL_OPTIONS = [
+  '1:00',
+  '2:00',
+  '3:00',
+  '5:00',
+  '8:00',
+  '10:00',
+  '15:00',
+  '20:00',
+  '30:00',
+  '40:00',
+];
