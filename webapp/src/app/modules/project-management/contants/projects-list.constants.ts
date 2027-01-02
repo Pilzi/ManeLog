@@ -24,3 +24,16 @@ export const PROJECT_COLOR_OPTIONS = [
   '#64748B',
   '#94A3B8',
 ];
+
+export const FOCUS_TIME_PATTERN = /^[0-9]?[0-9]:[0-5][0-9]$/;
+
+export const PROJECT_FOCUS_TIME_OPTIONS = [
+  '0:15',
+  '0:25',
+  '0:45',
+  '1:00',
+  '1:30',
+  '2:00',
+  '3:00',
+  '4:00',
+];

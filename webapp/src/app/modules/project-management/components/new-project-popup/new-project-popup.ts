@@ -2,7 +2,11 @@ import { Component, output } from '@angular/core';
 import { ManeLogUserBean } from '../../../manelog-common/beans/mane-log-user.bean';
 import { InputTypeEnum } from '../../../manelog-common/enums/input-type.enum';
 import { FormControl } from '@angular/forms';
-import { PROJECT_COLOR_OPTIONS } from '../../contants/projects-list.constants';
+import {
+  FOCUS_TIME_PATTERN,
+  PROJECT_COLOR_OPTIONS,
+  PROJECT_FOCUS_TIME_OPTIONS,
+} from '../../contants/projects-list.constants';
 
 @Component({
   selector: 'app-new-project-popup',
@@ -11,12 +15,15 @@ import { PROJECT_COLOR_OPTIONS } from '../../contants/projects-list.constants';
   templateUrl: './new-project-popup.html',
 })
 export class NewProjectPopup {
+  protected readonly PROJECT_FOCUS_TIME_OPTIONS = PROJECT_FOCUS_TIME_OPTIONS;
+  protected readonly FOCUS_TIME_PATTERN = FOCUS_TIME_PATTERN;
   protected readonly PROJECT_COLOR_OPTIONS = PROJECT_COLOR_OPTIONS;
+
   protected readonly InputTypeEnum = InputTypeEnum;
 
   public readonly name = new FormControl('');
-
   public readonly clickedOutside = output<void>();
+
   public readonly addNewUser = output<ManeLogUserBean>();
 
   protected hidePopup() {

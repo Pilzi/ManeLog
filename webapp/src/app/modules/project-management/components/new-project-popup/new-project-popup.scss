@@ -8,11 +8,19 @@
     flex-direction: column;
     gap: variables.$spacing-default;
     padding: variables.$spacing-large;
+    min-width: variables.$form-width-default;
 
     .name-color-section {
       display: flex;
       align-content: center;
       gap: variables.$spacing-default;
+      width: 100%;
+    }
+
+    .time-configuration{
+      display: flex;
+      gap: variables.$spacing-default;
+      width: 100%;
     }
 
     .button-section {

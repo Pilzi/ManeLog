@@ -11,8 +11,16 @@
       <app-dropdown
         [options]="PROJECT_COLOR_OPTIONS"
         [defaultValue]="PROJECT_COLOR_OPTIONS[0]">
-
       </app-dropdown>
+    </div>
+
+    <div class="time-configuration">
+      <app-preset-input-field
+        [options]="PROJECT_FOCUS_TIME_OPTIONS"
+        [defaultValue]="PROJECT_COLOR_OPTIONS[0]"
+        [pattern]="FOCUS_TIME_PATTERN"
+        [label]="'Focus time'"
+      />
     </div>
 
     <div class="button-section">

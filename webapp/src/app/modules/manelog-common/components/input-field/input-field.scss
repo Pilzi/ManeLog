@@ -7,7 +7,7 @@
   display: block;
 
   .input-field {
-    width: variables.$form-width-default;
+    width: 100%;
     display: flex;
     flex-direction: column;
     gap: variables.$spacing-medium;
@@ -17,7 +17,6 @@
     }
 
     input {
-      @include mixins.border;
       @include typography.font;
 
       background-color: colors.$manelog-orange-light;
@@ -25,6 +24,21 @@
       outline: none;
       height: variables.$size-input;
       font-size: calc(#{variables.$size-input} - 0.8rem);
+
+      &.valid {
+        @include mixins.border;
+      }
+
+      &:not(.valid) {
+        @include mixins.border($color: red);
+      }
+
+      &.transparent {
+        padding: 0;
+        background: transparent;
+        border: transparent;
+        outline: none;
+      }
     }
   }
 }

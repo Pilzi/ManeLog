@@ -1,0 +1,29 @@
+<div class="dropdown-wrapper">
+  @if ($label() | hasValue) {
+    <div class="label">{{ $label() }}</div>
+  }
+  <div class="dropdown-content"
+       (clickOutside)="changeDropdownState(false)">
+    <div class="dropdown-select"
+         [class.valid]="$isValidOption()"
+            (click)="changeDropdownState(!$isDropdownOpen())">
+      <app-input-field
+        [control]="value"
+        [transparent]="true"
+        [pattern]="$pattern()"
+      ></app-input-field>
+      <app-icon [icon]="$isDropdownOpen() ? MaterialsIcon.ARROW_DROP_DOWN : MaterialsIcon.ARROW_DROP_UP"></app-icon>
+    </div>
+    <div class="dropdown-options">
+      @if ($isDropdownOpen()) {
+        @for (option of $displayOptions(); track $index) {
+          <div class="dropdown-option"
+               (click)="selectOption(option);
+                changeDropdownState(false)">
+            {{ option }}
+          </div>
+        }
+      }
+    </div>
+  </div>
+</div>

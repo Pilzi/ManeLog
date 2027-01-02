@@ -2,10 +2,13 @@
   @if ($labelText() | hasValue) {
     <label [for]="name">{{ $labelText() }}</label>
   }
-  <input [formControl]="$formControl()"
-         [type]="$type()"
-         [name]="name"
-         [required]="$required()"
-         [autocomplete]="$autocomplete()"
+  <input
+    [class.valid]="$isValidOption()"
+    [class.transparent]="$transparent()"
+    [formControl]="$formControl()"
+    [type]="$type()"
+    [name]="name"
+    [required]="$required()"
+    [autocomplete]="$autocomplete()"
   />
 </div>

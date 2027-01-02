@@ -8,6 +8,7 @@
     flex-direction: column;
     gap: variables.$spacing-default;
     padding: variables.$spacing-large;
+    width: variables.$form-width-default;
 
     .button-section {
       margin-top: variables.$spacing-default;

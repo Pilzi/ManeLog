@@ -45,6 +45,7 @@
         position-area: bottom;
         overflow-y: scroll;
         overflow-x: hidden;
+        z-index: variables.$z-index-front;
 
         .dropdown-option {
           --background-color: colors.$manelog-orange;
@@ -53,12 +54,12 @@
           align-items: center;
           justify-content: center;
           height: variables.$size-input;
-          background-color: var(--background-color);
+          background-color: colors.$manelog-orange;
           cursor: pointer;
           padding: variables.$spacing-small 0;
 
           &:hover {
-            background-color: color-mix(in srgb, var(--background-color) 88%, black);
+            background-color: color-mix(in srgb, colors.$manelog-orange 88%, black);
           }
         }
       }

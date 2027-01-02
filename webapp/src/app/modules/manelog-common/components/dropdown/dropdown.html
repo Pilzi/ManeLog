@@ -3,13 +3,13 @@
   <div class="dropdown-content"
        (clickOutside)="changeDropdownState(false)">
     <button class="dropdown-select"
-            (click)="changeDropdownState(!$isDropdownOpen())">
+            (click)="changeDropdownState(!$isDropdownOpen())">{{ $selectedOption() }}
       <app-icon [icon]="$isDropdownOpen() ? MaterialsIcon.ARROW_DROP_DOWN : MaterialsIcon.ARROW_DROP_UP"></app-icon>
     </button>
     <div class="dropdown-options">
       @if ($isDropdownOpen()) {
         @for (option of $displayOptions(); track $index) {
-          <div class="dropdown-option" [style.--background-color]="option"
+          <div class="dropdown-option"
           (click)="selectOption(option); changeDropdownState(false)">
             {{ option }}
           </div>
