@@ -1,1 +1,29 @@
-<p>new-project-popup works!</p>
+<app-popup (clickedOutside)="hidePopup()">
+  <div class="form">
+    <h1>New Project</h1>
+    <div class="name-color-section">
+      <app-input-field [type]="InputTypeEnum.TEXT"
+                       [labelText]="'Name'"
+                       [required]="true"
+                       [control]="name"
+      ></app-input-field>
+
+      <app-dropdown
+        [options]="PROJECT_COLOR_OPTIONS"
+        [defaultValue]="PROJECT_COLOR_OPTIONS[0]">
+
+      </app-dropdown>
+    </div>
+
+    <div class="button-section">
+      <app-button
+        [text]="'create'">
+      </app-button>
+
+      <app-button
+        [text]="'cancel'"
+        (click)="hidePopup()"
+      />
+    </div>
+  </div>
+</app-popup>

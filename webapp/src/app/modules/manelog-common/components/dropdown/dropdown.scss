@@ -1,0 +1,67 @@
+@use 'variables';
+@use 'colors';
+@use 'mixins';
+@use 'typography';
+@use 'helpers';
+
+:host {
+  display: block;
+
+  .dropdown-wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: variables.$spacing-medium;
+
+    .label {
+      margin-top: variables.$spacing-medium;
+    }
+
+    .dropdown-content {
+      display: flex;
+      flex-direction: column;
+
+      .dropdown-select {
+        @include mixins.border();
+        @include typography.font();
+        border-radius: variables.$border-radius-default;
+        display: grid;
+        grid-template-columns: 1fr variables.$icon-size-default;
+        background-color: colors.$manelog-orange-light;
+        height: variables.$size-input;
+        padding: 0 variables.$spacing-medium;
+        min-width: variables.$input-width-min;
+        cursor: pointer;
+        anchor-name: --dropdown-anchor;
+        align-items: center;
+      }
+
+      .dropdown-options {
+        position: absolute;
+        position-anchor: --dropdown-anchor;
+        width: 100%;
+        max-height: calc((#{variables.$size-input} + #{variables.$spacing-small} * 2) * 8);
+        position-area: bottom;
+        overflow-y: scroll;
+        overflow-x: hidden;
+
+        .dropdown-option {
+          --background-color: colors.$manelog-orange;
+          display: flex;
+          @include typography.font();
+          align-items: center;
+          justify-content: center;
+          height: variables.$size-input;
+          background-color: var(--background-color);
+          cursor: pointer;
+          padding: variables.$spacing-small 0;
+
+          &:hover {
+            background-color: color-mix(in srgb, var(--background-color) 88%, black);
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,5 +1,16 @@
 @let projects = projects$ | async;
 
+<header class="header-section">
+  <button class="add-button"
+          (click)="setIsPopupOpen(true)">add new
+  </button>
+</header>
 @if (projects) {
   <app-project-list [projects]="projects"></app-project-list>
+}
+
+@if ($isPopupOpen()) {
+  <app-new-project-popup
+    (clickedOutside)="setIsPopupOpen(false)"
+  />
 }

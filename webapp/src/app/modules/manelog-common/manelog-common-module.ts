@@ -7,10 +7,11 @@ import { Popup } from './components/popup/popup';
 import { InputField } from './components/input-field/input-field';
 import { Icon } from './components/app-icon/icon';
 import { Disclaimer } from './components/disclaimer/disclaimer';
+import { Dropdown } from './components/dropdown/dropdown';
 
 @NgModule({
-  declarations: [Icon, InputField, Popup, Button, Disclaimer],
+  declarations: [Icon, InputField, Popup, Button, Disclaimer, Dropdown],
   imports: [CommonModule, FormsModule, ReactiveFormsModule, ClickedOutsideDirective],
-  exports: [Icon, InputField, Popup, Button, Disclaimer],
+  exports: [Icon, InputField, Popup, Button, Disclaimer, Dropdown],
 })
 export class ManelogCommonModule {}

@@ -1,4 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, output } from '@angular/core';
+import { ManeLogUserBean } from '../../../manelog-common/beans/mane-log-user.bean';
+import { InputTypeEnum } from '../../../manelog-common/enums/input-type.enum';
+import { FormControl } from '@angular/forms';
+import { PROJECT_COLOR_OPTIONS } from '../../contants/projects-list.constants';
 
 @Component({
   selector: 'app-new-project-popup',
@@ -6,4 +10,17 @@ import { Component } from '@angular/core';
   styleUrl: './new-project-popup.scss',
   templateUrl: './new-project-popup.html',
 })
-export class NewProjectPopup {}
+export class NewProjectPopup {
+  protected readonly PROJECT_COLOR_OPTIONS = PROJECT_COLOR_OPTIONS;
+  protected readonly InputTypeEnum = InputTypeEnum;
+
+  public readonly name = new FormControl('');
+
+  public readonly clickedOutside = output<void>();
+  public readonly addNewUser = output<ManeLogUserBean>();
+
+  protected hidePopup() {
+    this.clickedOutside.emit();
+  }
+}
+

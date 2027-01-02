@@ -1,3 +1,24 @@
+@use 'variables';
+
 :host {
   display: block;
+
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: variables.$spacing-default;
+    padding: variables.$spacing-large;
+
+    .name-color-section {
+      display: flex;
+      align-content: center;
+      gap: variables.$spacing-default;
+    }
+
+    .button-section {
+      margin-top: variables.$spacing-default;
+      display: flex;
+      gap: variables.$spacing-default;
+    }
+  }
 }

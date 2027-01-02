@@ -1,0 +1,20 @@
+<div class="dropdown-wrapper">
+  <div class="label">Color</div>
+  <div class="dropdown-content"
+       (clickOutside)="changeDropdownState(false)">
+    <button class="dropdown-select"
+            (click)="changeDropdownState(!$isDropdownOpen())">{{ $selectedOption() }}
+      <app-icon [icon]="$isDropdownOpen() ? MaterialsIcon.ARROW_DROP_DOWN : MaterialsIcon.ARROW_DROP_UP"></app-icon>
+    </button>
+    <div class="dropdown-options">
+      @if ($isDropdownOpen()) {
+        @for (option of $options(); track $index) {
+          <div class="dropdown-option" [style.--background-color]="option"
+          (click)="selectOption(option); changeDropdownState(false)">
+            {{ option }}
+          </div>
+        }
+      }
+    </div>
+  </div>
+</div>
